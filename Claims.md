@@ -1,0 +1,55 @@
+# Claims
+
+A **claim** is a reward or crate held for a player until they collect it with `/cr claim`. Claims are stored
+per player in `plugins/CrateReloaded/claim/<player-uuid>.yml` and survive restarts.
+
+## When rewards go to claims
+
+| Situation | Result |
+|---|---|
+| Inventory full when a reward is given | Leftover items become a claim (if `claim.enable: true`; otherwise they drop on the ground) |
+| `/cr give to <player> <crate> [n] offline` | The crate goes to that player's claims, online or not |
+| `/cr give all <crate> [n] offline` | The crate goes to the claims of every online player |
+| Player disconnects or is kicked during an animation | The prize becomes a claim |
+| Plugin is reloaded or disabled during an animation | Online players get the prize directly when claims are off; otherwise it becomes a claim |
+| Server crashes during an animation | The prize was saved as a claim before the animation started, so it's still there after the restart |
+
+A prize is paid **exactly once**. If a player quits mid-animation and rejoins before it would have ended, they
+keep the single claim and get no second reward. A claim can't be redeemed while its own animation is still
+running.
+
+## Collecting
+
+- `/cr claim`: opens the claim menu. Click an entry to collect it.
+- `/cr claim all`: collects everything that fits, up to `claim.limit`.
+- Players with claims are reminded on join (`claim.reminder.join`) and every `claim.reminder.period` seconds
+  (`claim.reminder.timer`).
+
+## Settings (`config.yml`)
+
+```yaml
+claim:
+  enable: true
+  limit: 15
+  menu: 'Claim Rewards!'
+  reminder:
+    join: true
+    timer: true
+    period: 900
+  format:
+    item:
+      - '{lore}'
+      - '&7Number of Rewards: &6{number}'
+      - '&7Received on {date}'
+    item-success: '&a&lClaimed!'
+```
+
+`{lore}` inserts the reward's own lore. `{date}` uses `date-format` and `timezone`.
+
+## Reliability notes (2.4.0)
+
+- All claim reads and writes run in order on one dedicated thread, and are flushed to disk when the plugin
+  stops.
+- A claim whose rewards can't be read (for example an item name from a newer or older version) is **kept on disk**
+  and a warning names it. It is never deleted automatically.
+- Claims written by 2.3.8, which contain extra item data, are read correctly again.

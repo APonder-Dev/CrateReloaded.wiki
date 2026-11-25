@@ -1,0 +1,1 @@
+CrateReloaded 2.4.0 · [Source](https://github.com/APonder-Dev/CrateReloaded/tree/modernization) · [Changelog](https://github.com/APonder-Dev/CrateReloaded/blob/modernization/CHANGELOG.md) · [Report an issue](https://github.com/APonder-Dev/CrateReloaded/issues)
