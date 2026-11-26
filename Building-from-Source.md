@@ -3,51 +3,53 @@
 ```bash
 git clone https://github.com/APonder-Dev/CrateReloaded.git
 cd CrateReloaded
-git checkout modernization
 ```
 
 ## Requirements
 
 - Maven 3.9+
-- JDK 25, 21 and 17 to build all three jars (JDK 25 alone builds `mc26`)
-- Python 3, for the bytecode check
+- The JDK for the jar you build: 25 (`mc26`), 21 (`mc121`) or 17 (`mc120`)
+- Python 3 for the bytecode check (optional)
 
-## All jars
-
-```bash
-./build.sh            # Linux / macOS / Git Bash  -> dist/
-build.bat             # Windows (needs Git for Windows)
-./build.sh mc121      # one family only
-```
-
-The script finds JDKs in the usual install folders. Override with `JAVA25_HOME`, `JAVA21_HOME` and `JAVA17_HOME`.
-For each family it:
-
-| Family | Steps |
-|---|---|
-| `mc26` | Compile check against Paper 26.3 build 261, then build and test against build 249 (the newest MockBukkit supports) |
-| `mc121` | Run the tests against the 1.21.11 API, then build the shipped jar against 1.21.1 |
-| `mc120` | Build against 1.20.1 on JDK 17 (unit tests only; no MockBukkit exists for 1.20) |
-
-It then runs `scripts/check-bytecode.py`, which fails if any class in the jar, bundled libraries included, needs a
-newer Java than the family targets.
-
-## One family with Maven
+## Build a jar
 
 ```bash
-mvn clean verify              # mc26
-mvn clean package -Pmc121
-mvn clean package -Pmc120     # run with JDK 17
+mvn clean verify              # mc26, JDK 25, with tests
+mvn clean package -Pmc121     # 1.21 jar, JDK 21
+mvn clean package -Pmc120     # 1.20 jar, JDK 17
 ```
 
 Output: `bukkit/target/CrateReloaded-<version>-<family>.jar`.
 
+| Family | Compiled against | Tests |
+|---|---|---|
+| `mc26` | Paper 26.3 build 249 (the newest MockBukkit supports; also compiles against build 261) | full suite |
+| `mc121` | Paper 1.21.1 | full suite, run against the 1.21.11 API (command below) |
+| `mc120` | Paper 1.20.1 | unit tests only (no MockBukkit exists for 1.20) |
+
+Run the 1.21 test suite with:
+
+```bash
+mvn -Pmc121 verify -Dpaper.api.version=1.21.11-R0.1-SNAPSHOT -Deffectlib.paper.api.version=1.21.11-R0.1-SNAPSHOT
+```
+
+Check that a jar, bundled libraries included, loads on its Java version:
+
+```bash
+python3 scripts/check-bytecode.py bukkit/target/CrateReloaded-2.4.0-mc121.jar 21
+```
+
 ## Formatting
 
 ```bash
-make lint      # check (Spotless + Palantir Java Format)
-make lint-fix  # apply
+mvn -pl bukkit,common,nms spotless:check   # what CI runs
+mvn -pl bukkit,common,nms spotless:apply   # fix
 ```
+
+## Continuous integration
+
+Every push and pull request runs the lint, the three test suites and the three builds (with the bytecode check).
+Releases are only made from commits where all of them pass.
 
 ## Where version-specific code goes
 
