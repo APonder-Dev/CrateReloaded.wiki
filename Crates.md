@@ -78,7 +78,8 @@ FoodKey:
 | `RECTANGLE` / `RECTANGLE_REVERSE` | Rewards travel around the menu border |
 | `HEART` | Heart-shaped pattern |
 
-Animated crates pay **one** reward (the one the animation lands on). For several rewards per opening, use
+Animated crates pay **one** random reward (the one the animation lands on), plus any `always:()` rewards. For
+several random rewards per opening, use
 `animation: none` with `minimum-rewards` and `maximum-rewards`. Animation lengths are set in `config.yml`
 (`crate.csgo`, `crate.roulette`, `crate.wheel`).
 

@@ -29,8 +29,8 @@ Every reward was filtered out: all `chance:(0)`, all blocked by `permission:` fo
 `unique:()` rewards needed than exist. Add rewards or lower `maximum-rewards`.
 
 ### `always:()` rewards aren't given on an animated crate
-Known gap: animated crates currently give only the reward the animation lands on. Use a non-animated crate
-(`animation: none`) for guaranteed extras, or put the extra in a `cmd:`.
+That was a bug in 2.3.x: `always:()` rewards were never given on any crate (#494, #397). 2.4.0 gives them on
+every opening, animated or not. If they're still missing, check the reward's `permission:` and the log.
 
 ### "Claim … has N reward(s) that could not be parsed; kept on disk"
 A stored claim refers to something this server can't read (for example a material from another version). It is
@@ -38,6 +38,13 @@ kept in `claim/<uuid>.yml`. Fix or remove the entry by hand.
 
 ### Players hear other players opening crates
 Set `crate.private-sounds: true` ([[Effects]]).
+
+### Lots of "Configuration key … is not set" warnings on the first start
+Fixed in 2.4.0: the default `config.yml` is now written before settings are read. If you still see them, your
+`config.yml` lacks those keys. Defaults are used, and you can copy the keys from a fresh `config.yml`.
+
+### Checking which rewards were paid
+Start the server with `-Dcratereloaded.debugRewards=true` to log every reward paid out, including its commands.
 
 ### Where are the logs?
 Server console, plus a file log if `logger.enable: true`. Include the full stack trace when reporting a problem.

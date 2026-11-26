@@ -25,7 +25,7 @@ reward:
 | `msg:(…)` | yes | Message sent to the winner |
 | `broadcast:(…)` | yes | Message broadcast to the server |
 | `unique:()` | no | Can't be won twice in the same opening |
-| `always:()` | no | Given on every opening **of non-animated and supply crates**, in addition to the random rewards. Animated crates currently don't give `always` rewards; this is a known gap, tracked for a fix. |
+| `always:()` | no | Given on every opening, in addition to the random rewards. Animated crates give it together with the reward the animation lands on. |
 | `permission:(node)` | yes | See [Permissions](#permissions) |
 
 Spaces inside a value are written as `_` in item names and lore (see [[Item Format]]).
@@ -49,9 +49,9 @@ The tag names `append`, `onetime`, `onopen` and `noduplicate` are recognised but
 - 'chance:(1), permission:(crates.got.wings), item:(elytra 1), cmd:(lp user {player} permission set crates.got.wings)'
 ```
 
-> **Known inconsistency.** Rewards defined through the newer V2 reward API (`exclusive-permissions`) work the
-> other way: the reward is only available to players who **have** the permissions. The V2 animations are not
-> selectable from `crate.yml`, so this only affects plugins using the API. It is tracked for a fix.
+Rewards defined through the newer V2 reward model use the same rule: `exclusive-permissions` excludes a player
+who has any of them. `inclusive-permissions` is the opposite: the reward is only available to players who have
+all of them.
 
 ## Where rewards go
 
