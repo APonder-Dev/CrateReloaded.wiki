@@ -13,7 +13,7 @@ changes with `/cr reload`. A key missing from your file uses its default.
 | `decimal-format` | `'#'` | Number format for chances and money (`#.##` = two decimals) |
 | `timezone` | `'PST'` | Time zone for dates. Prefer a region ID such as `America/Los_Angeles`: Java deprecates three-letter IDs. |
 | `date-format` | `'E, dd MMM yyyy HH:mm:ss z'` | Java `SimpleDateFormat` pattern for `{date}` |
-| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms` or `CMI`. HolographicDisplays is no longer supported. |
+| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms`, `FancyHolograms` (mc121/mc26 jars; FancyHolograms 2.12 needs Java 25) or `CMI`. HolographicDisplays is no longer supported. |
 | `logger.enable` / `format` / `level` | `true` / `json` / `fine` | File log of crate activity |
 | `error-reporting.enable` | `true` | Report errors to the log |
 | `custom-variables` | — | Your own placeholders, see [[Variables]] |

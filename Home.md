@@ -15,7 +15,7 @@ working.
 - **Rewards:** items, console commands and messages, weighted chances, `always:()` and `unique:()` rewards,
   permission rules
 - **Claims:** rewards that can't be delivered right away are kept safely until collected with `/cr claim`
-- **Previews and confirmation menus,** holograms (DecentHolograms or CMI), particles and sounds
+- **Previews and confirmation menus,** holograms (DecentHolograms, FancyHolograms or CMI), particles and sounds
 - **Placeholders:** built-in variables, custom variables and PlaceholderAPI
 - **Translations:** eight bundled languages, all messages editable
 - **API** for other plugins

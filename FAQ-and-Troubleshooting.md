@@ -20,7 +20,7 @@ No. Item NBT (`{...}`), custom model data, `/cr util export` and every other fea
 You installed the jar for a different Minecraft line. Install the one named in the message ([[Installation]]).
 
 ### `Invalid input provided: HOLOGRAPHICDISPLAYS`
-HolographicDisplays is no longer supported. Set `hologram-plugin: 'DecentHolograms'` (or `CMI`) and install that
+HolographicDisplays is no longer supported. Set `hologram-plugin: 'DecentHolograms'` (or `FancyHolograms` or `CMI`) and install that
 plugin.
 
 ### `Use of the three-letter time zone ID "PST" is deprecated`

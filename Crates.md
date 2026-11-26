@@ -59,7 +59,7 @@ FoodKey:
 | `display-name` | Used for `{crate-name}` (see [[Variables]]) |
 | `animation` | Opening animation (below). `none` = instant |
 | `end-animation` | What happens after the animation: `BLANK` or `RANDOM` |
-| `holographic` | Hologram lines above bound blocks (needs DecentHolograms or CMI). `{lore:N}` inserts lore line N of the item. |
+| `holographic` | Hologram lines above bound blocks (needs DecentHolograms, FancyHolograms or CMI). `{lore:N}` inserts lore line N of the item. |
 | `confirmation` | Optional "Are you sure?" menu with its own buttons. Defaults come from `config.yml` (`crate.buttons.accept` / `decline`). |
 | `preview` | `enabled` and `rows` of the preview menu. Pages are added automatically. |
 | `buy` | `enabled` and `cost` for `/cr buy` (needs Vault) |
