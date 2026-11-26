@@ -36,4 +36,4 @@ in the log. It is never deleted.
 
 ## Full list
 
-See [CHANGELOG.md](https://github.com/APonder-Dev/CrateReloaded/blob/modernization/CHANGELOG.md).
+See [CHANGELOG.md](https://github.com/APonder-Dev/CrateReloaded/blob/main/CHANGELOG.md).

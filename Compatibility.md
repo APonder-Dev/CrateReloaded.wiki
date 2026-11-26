@@ -21,5 +21,3 @@ rejoining mid-animation (exactly one claim, no double payout), opening a mystery
 **Not covered yet:** Vault, PlaceholderAPI, holograms and Citizens; supply crates; redeeming through the claim
 menu; Spigot.
 
-Full evidence and build details:
-[COMPATIBILITY-MATRIX.md](https://github.com/APonder-Dev/CrateReloaded/blob/modernization/COMPATIBILITY-MATRIX.md).
