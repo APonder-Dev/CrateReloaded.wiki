@@ -44,7 +44,7 @@ and others. Each class accepts EffectLib's own parameters, written in the same s
     particles: 30
 ```
 
-Common keys: `particle`, `particleCount`, `particleSize`, `visibleRange`, `relativeOffset: "x,y,z"`, `yawOffset`,
+Per-class parameters and defaults: [[Effect Classes]]. Common keys: `particle`, `particleCount`, `particleSize`, `visibleRange`, `relativeOffset: "x,y,z"`, `yawOffset`,
 `pitchOffset`. See EffectLib's effect classes for the full parameter list of each.
 
 Particle and sound names are the Bukkit enum names for **your server version** (e.g. `FLAME`,

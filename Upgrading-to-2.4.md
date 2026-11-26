@@ -1,6 +1,6 @@
 # Upgrading to 2.4
 
-2.4.0 reads the same `config.yml`, `crate.yml`, block locations and claim files as 2.3.x. **Nothing is
+2.4.0 reads the same `config.yml`, crate files (`crates/*.yml`), block locations and claim files as 2.3.x. **Nothing is
 rewritten on upgrade.** Steps:
 
 1. Back up `plugins/CrateReloaded/`.

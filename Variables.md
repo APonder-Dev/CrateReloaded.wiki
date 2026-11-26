@@ -18,7 +18,7 @@ them.
 
 | Variable | Value |
 |---|---|
-| `{crate}` | The crate's **internal name** (the key in `crate.yml`, e.g. `FoodKey`) |
+| `{crate}` | The crate's **internal name** (its key in the crate file, e.g. `FoodKey`) |
 | `{crate-name}` | The crate's `display-name` |
 | `{type}` | `KEY`, `MYSTERY` or `SUPPLY` |
 | `{cost}` | Buy price |
@@ -60,7 +60,7 @@ Define your own in `config.yml`:
 ```yaml
 custom-variables:
   '{sword_enchant}': 'sharpness:1 knockback:1'
-  server: '&6DrugRun'
+  server: '&6MyServer'
 ```
 
 Use them anywhere a variable works: `item:(diamond_sword 1 name:{server}_Blade {sword_enchant})`. A name written

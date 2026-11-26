@@ -6,9 +6,9 @@ CrateReloaded 2.4.0 is built as three jars from the same source. Install **exact
 
 | Your server | Jar | Java the server must run |
 |---|---|---|
-| Minecraft 26.1 – 26.3 | `crate-bukkit-2.4.0-mc26.jar` | 25 |
-| Minecraft 1.21 – 1.21.11 | `crate-bukkit-2.4.0-mc121.jar` | 21 |
-| Minecraft 1.20.1 – 1.20.6 | `crate-bukkit-2.4.0-mc120.jar` | 17 (1.20.5+ servers need 21) |
+| Minecraft 26.1 – 26.3 | `CrateReloaded-2.4.0-mc26.jar` | 25 |
+| Minecraft 1.21 – 1.21.11 | `CrateReloaded-2.4.0-mc121.jar` | 21 |
+| Minecraft 1.20.1 – 1.20.6 | `CrateReloaded-2.4.0-mc120.jar` | 17 (1.20.5+ servers need 21) |
 
 Minecraft 1.19.4 and older are not supported.
 
@@ -16,20 +16,21 @@ If you pick the wrong jar, startup logs a clear error naming the jar you need, a
 
 ```
 This CrateReloaded jar is the mc120 build (Minecraft 1.20.1 - 1.20.6), but the server runs 1.21.11.
-Install the mc121 build (crate-bukkit-<version>-mc121.jar). Disabling CrateReloaded.
+Install the mc121 build (CrateReloaded-<version>-mc121.jar). Disabling CrateReloaded.
 ```
 
 To start anyway (not recommended), add `-Dcratereloaded.allowUnsupportedVersion=true` to the server's Java
 arguments.
 
-There are no published release downloads yet. Build the jars yourself ([[Building from Source]]).
+Download the jars from [Releases](https://github.com/APonder-Dev/CrateReloaded/releases), or build them yourself
+([[Building from Source]]).
 
 ## 2. Install
 
 1. Stop the server.
 2. Remove any older `CrateReloaded*.jar` from `plugins/`.
 3. Copy the new jar into `plugins/`.
-4. Start the server. On first start `plugins/CrateReloaded/` is created with `config.yml`, `crate.yml` and
+4. Start the server. On first start `plugins/CrateReloaded/` is created with `config.yml`, `crates/crate.yml` and
    `messages/`.
 
 ## 3. Optional plugins

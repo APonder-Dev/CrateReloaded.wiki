@@ -2,6 +2,7 @@
 
 **Getting started**
 - [[Installation]]
+- [[Getting Started]]
 - [[Upgrading to 2.4]]
 - [[Commands and Permissions]]
 
@@ -11,11 +12,15 @@
 - [[Item Format]]
 - [[Variables]]
 - [[Effects]]
+- [[Effect Classes]]
 - [[Claims]]
 - [[Configuration]]
+- [[Translating]]
+- [[NPC Crates]]
 
 **Reference**
 - [[Compatibility]]
+- [[Enchantments and Potions]]
 - [[FAQ and Troubleshooting]]
 
 **Developers**

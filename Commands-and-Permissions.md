@@ -6,7 +6,7 @@ The base command is `/crate`, alias `/cr`. `<>` = required, `[]` = optional.
 |---|---|---|
 | `/cr help` | `cr.base` | List commands |
 | `/cr version` | — | Plugin version |
-| `/cr reload` | `cr.reload` | Reload `config.yml`, `crate.yml` and messages |
+| `/cr reload` | `cr.reload` | Reload `config.yml`, the crate files in `crates/` and messages |
 | `/cr list` | `cr.list` | List all crates |
 | `/cr info <crate>` | `cr.info` | Show a crate's details |
 | `/cr preview <crate>` | `cr.preview` | Open the reward preview |

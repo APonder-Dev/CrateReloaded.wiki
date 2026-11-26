@@ -1,6 +1,6 @@
 # Crates
 
-Crates are defined in `plugins/CrateReloaded/crate.yml`. Each top-level key is the crate's **internal name**,
+Crates are defined in YAML files in `plugins/CrateReloaded/crates/` (every `.yml` there is loaded). Each top-level key is the crate's **internal name**,
 which you use in commands (`/cr give to Steve FoodKey`). The bundled file contains a working example of each
 type. After editing, run `/cr reload`.
 

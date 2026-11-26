@@ -1,5 +1,21 @@
 # FAQ and Troubleshooting
 
+### Players can't open key crates (or must shift-click)
+Something is blocking block interaction, and protection plugins win over crate plugins on purpose.
+- Vanilla spawn protection: set `spawn-protection=0` in `server.properties`, or place crates outside it.
+- WorldGuard: put the crates in a region with the `use` and `chest-access` flags set to `allow`.
+- Other protection or claim plugins: allow interaction at the crate blocks.
+
+### Can I split crates over several files?
+Yes. Every `.yml` file in `plugins/CrateReloaded/crates/` is loaded, e.g. `crate.yml` and `examples.yml`. Crate
+names must be unique across files. A `crate.yml` directly in `plugins/CrateReloaded/` is **not** read.
+
+### How do I change the number of decimals in `{chance}`?
+Set `decimal-format` in `config.yml`, e.g. `'#.##'` for two decimals.
+
+### Is anything locked behind a premium version?
+No. Item NBT (`{...}`), custom model data, `/cr util export` and every other feature are included.
+
 ### The plugin disables itself at startup with "This CrateReloaded jar is the … build"
 You installed the jar for a different Minecraft line. Install the one named in the message ([[Installation]]).
 

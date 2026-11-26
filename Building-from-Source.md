@@ -40,7 +40,7 @@ mvn clean package -Pmc121
 mvn clean package -Pmc120     # run with JDK 17
 ```
 
-Output: `bukkit/target/crate-bukkit-<version>-<family>.jar`.
+Output: `bukkit/target/CrateReloaded-<version>-<family>.jar`.
 
 ## Formatting
 

@@ -1,6 +1,6 @@
 # Configuration
 
-`plugins/CrateReloaded/config.yml` holds the global settings; crates are in `crate.yml` ([[Crates]]). Apply
+`plugins/CrateReloaded/config.yml` holds the global settings; crates are in the `crates/` folder ([[Crates]]). Apply
 changes with `/cr reload`. A key missing from your file uses its default.
 
 ## General
