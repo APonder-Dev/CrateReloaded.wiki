@@ -64,3 +64,8 @@ Start the server with `-Dcratereloaded.debugRewards=true` to log every reward pa
 
 ### Where are the logs?
 Server console, plus a file log if `logger.enable: true`. Include the full stack trace when reporting a problem.
+
+### Still stuck?
+Ask in [Discussions Q&A](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a), or, if it's a bug, fill in the
+[bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml). Include your jar name, `/version`, the crate config and
+the full error from the log.

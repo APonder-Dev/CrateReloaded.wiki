@@ -23,6 +23,11 @@
 - [[Enchantments and Potions]]
 - [[FAQ and Troubleshooting]]
 
+**Help**
+- [Ask a question](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a)
+- [Report a bug](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml)
+- [Suggest an idea](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas)
+
 **Developers**
 - [[Building from Source]]
 - [[Developer API]]

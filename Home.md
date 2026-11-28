@@ -51,3 +51,10 @@ working.
    animation; see [[Getting Started]].
 3. `/cr reload`
 4. Key crates: look at a block and run `/cr set <crate>`. Then give a key with `/cr give to <player> <crate>`.
+
+## Get help
+
+- **Questions** about setup, config or permissions: ask in [Discussions Q&A](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a).
+- **Bugs:** use the [bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml).
+- **Ideas:** post them in [Discussions Ideas](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas), where others can upvote them.
+- **Contributing:** answers, wiki fixes, translations and pull requests are all welcome.
