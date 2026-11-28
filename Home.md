@@ -58,3 +58,8 @@ working.
 - **Bugs:** use the [bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml).
 - **Ideas:** post them in [Discussions Ideas](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas), where others can upvote them.
 - **Contributing:** answers, wiki fixes, translations and pull requests are all welcome.
+
+## Support the project
+
+CrateReloaded is free and open source. If it helps your server, you can support its development through
+[GitHub Sponsors](https://github.com/sponsors/APonder-Dev) or [Buy Me a Coffee](https://buymeacoffee.com/aponder.dev).

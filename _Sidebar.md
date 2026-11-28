@@ -28,6 +28,10 @@
 - [Report a bug](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml)
 - [Suggest an idea](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas)
 
+**Support the project**
+- [GitHub Sponsors](https://github.com/sponsors/APonder-Dev)
+- [Buy Me a Coffee](https://buymeacoffee.com/aponder.dev)
+
 **Developers**
 - [[Building from Source]]
 - [[Developer API]]
