@@ -16,7 +16,7 @@ rewritten on upgrade.** Steps:
 | `/cr give all <crate> [n] offline` now delivers to each online player's claims. `offline` used to be ignored. | Use `online` (the default) for direct delivery. |
 | Unstackable rewards (totems, armour, shulker boxes) are given one per slot. | Nothing. |
 | `{month}` is 1–12. 2.3.x printed 0–11. | Adjust any message that worked around it. |
-| HolographicDisplays support is gone. | Switch to `DecentHolograms`, `FancyHolograms` or `CMI`. |
+| HolographicDisplays support is gone. If `hologram-plugin` still names it (or any plugin that isn't installed), an installed DecentHolograms, FancyHolograms or CMI is used and a warning is logged. | Set `hologram-plugin` to the one you use, or `none`. |
 | Item flag `HIDE_POTION_EFFECTS` is named `HIDE_ADDITIONAL_TOOLTIP` on 1.20.5+. Unknown flags are skipped. | Update `flag:` values, or use `hide:true`. |
 
 ## New optional settings

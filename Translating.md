@@ -17,7 +17,9 @@ Player-facing messages live in `plugins/CrateReloaded/messages/core_<code>.prope
 ## Changing messages
 
 Edit the file for your `locale`. Messages support `&` colour codes, `{#rrggbb}` hex colours and the
-[[Variables]]. A key missing from the file is shown as its key name, so keep every key when editing.
+[[Variables]]. Your copy of the file is never overwritten by updates. A key missing from it uses the plugin's built-in text for
+your `locale` (then English), so messages added by an update still show up. To change one of those, copy its line
+from `core_en.properties` in the jar (or from the repository) into your file.
 
 ## Adding a language
 

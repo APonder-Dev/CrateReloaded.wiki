@@ -14,12 +14,13 @@ cd CrateReloaded
 ## Build a jar
 
 ```bash
-mvn clean verify              # mc26, JDK 25, with tests
-mvn clean package -Pmc121     # 1.21 jar, JDK 21
-mvn clean package -Pmc120     # 1.20 jar, JDK 17
+mvn verify              # mc26, JDK 25, with tests
+mvn package -Pmc121     # 1.21 jar, JDK 21
+mvn package -Pmc120     # 1.20 jar, JDK 17
 ```
 
-Output: `bukkit/target/CrateReloaded-<version>-<family>.jar`.
+Output: `bukkit/target/CrateReloaded-<version>-<family>.jar`. Each family (and Paper API version) compiles into its own folders under `target/`, so switching `-P` without
+`clean` never reuses classes built for another family.
 
 | Family | Compiled against | Tests |
 |---|---|---|

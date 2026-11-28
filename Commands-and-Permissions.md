@@ -14,7 +14,7 @@ The base command is `/crate`, alias `/cr`. `<>` = required, `[]` = optional.
 | `/cr give all <crate> [amount] [online\|offline]` | `cr.give.all` | Give to every online player. `offline` puts them in each player's claims. |
 | `/cr open <player> <crate>` | `cr.open` | Force-open a crate for a player |
 | `/cr buy <crate> [amount]` | `cr.buy` | Buy a crate with money (needs Vault and `buy.enabled` on the crate) |
-| `/cr set <crate> [world:x,y,z]` | `cr.block.set` | Bind a key crate to the block you look at (or the given location). Players only. |
+| `/cr set <crate> [world:x,y,z]` | `cr.block.set` | Bind a key crate to the block you look at (or the given location). Players only. If the block already has that crate, you're told so. |
 | `/cr remove <crate> [world:x,y,z]` | `cr.remove.block` | Unbind one crate from a block |
 | `/cr remove all [world:x,y,z]` | `cr.remove.block.all` | Unbind every crate from a block |
 | `/cr claim` or `/cr claim menu` | `cr.claim` | Open your claim menu |
