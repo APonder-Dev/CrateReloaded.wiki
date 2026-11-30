@@ -5,23 +5,48 @@ crate events.
 
 ## Dependency
 
-There is no public Maven repository for this fork yet, and the old `m2.hazebyte.com` is offline. Install the API
-locally from the source tree:
+The API is published through [JitPack](https://jitpack.io/#APonder-Dev/CrateReloaded). It only needs the server
+API at compile time and brings in no other dependencies. Sources and javadoc are published too, so IDEs show the
+documentation.
 
-```bash
-mvn -pl api install
-```
+**Maven**
 
 ```xml
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
 <dependency>
-  <groupId>com.hazebyte</groupId>
-  <artifactId>CrateReloadedAPI</artifactId>
-  <version>2.2.1</version>
+  <groupId>com.github.APonder-Dev</groupId>
+  <artifactId>CrateReloaded</artifactId>
+  <version>main-SNAPSHOT</version>
   <scope>provided</scope>
 </dependency>
 ```
 
-In `plugin.yml`, add `softdepend: [CrateReloaded]` (or `depend`).
+**Gradle (Kotlin)**
+
+```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    compileOnly("com.github.APonder-Dev:CrateReloaded:main-SNAPSHOT")
+}
+```
+
+`main-SNAPSHOT` is the latest `main`. To pin a version, use a commit hash from the repository, or a release tag from
+the next release on (the `v2.4.0` tag predates JitPack support). Use `provided` / `compileOnly`: CrateReloaded
+already contains the API on the server, so don't shade it into your plugin.
+
+To build it yourself instead, run `mvn -f api/pom.xml install` in the source tree and use
+`com.hazebyte:CrateReloadedAPI:2.4.0`.
+
+In `plugin.yml`, add `depend: [CrateReloaded]` (or `softdepend`).
 
 ## Entry points
 
@@ -34,6 +59,11 @@ boolean isKey = crates.isCrate(someItem);
 ClaimRegistrar claims = CrateAPI.getClaimRegistrar();
 claims.addClaim(offlinePlayer, crate, 1);           // give a crate into the player's claims
 claims.getClaims(offlinePlayer).thenAccept(list -> { /* ... */ });
+
+NpcCrateRegistrar npcs = CrateAPI.getNpcCrateRegistrar(); // NPC crates, by NPC unique id (Citizens: npc.getUniqueId())
+npcs.setCrate(npc.getUniqueId(), crate);            // key crates only; saved to npcs.yml
+List<Crate> onNpc = npcs.getCrates(npc.getUniqueId());
+boolean clickable = npcs.isAvailable();             // false while Citizens isn't installed
 ```
 
 Claim methods return `CompletableFuture`s; storage runs on its own thread. Don't block the main thread on them.
@@ -49,6 +79,7 @@ Claim methods return `CompletableFuture`s; storage runs on its own thread. Don't
 | `ClaimGiveEvent` | A reward is turned into a claim (e.g. after an interrupted animation) | yes, cancelling suppresses the notification message |
 | `CrateSetEvent` / `CrateRemoveEvent` | A crate is bound to / unbound from a block | yes |
 | `CratePlaceEvent` | A supply crate is placed | yes |
+| `CrateNpcInteractEvent` | A player clicks an NPC that has crates, before it opens or previews | yes |
 | `CratePushbackEvent` | A player is pushed back from a crate block | yes |
 | `PluginReadyEvent` | CrateReloaded has finished loading crates | — |
 

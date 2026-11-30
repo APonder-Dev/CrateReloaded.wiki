@@ -17,11 +17,24 @@ The base command is `/crate`, alias `/cr`. `<>` = required, `[]` = optional.
 | `/cr set <crate> [world:x,y,z]` | `cr.block.set` | Bind a key crate to the block you look at (or the given location). Players only. If the block already has that crate, you're told so. |
 | `/cr remove <crate> [world:x,y,z]` | `cr.remove.block` | Unbind one crate from a block |
 | `/cr remove all [world:x,y,z]` | `cr.remove.block.all` | Unbind every crate from a block |
+| `/cr set npc <crate>[,<crate>...] [<id>[,<id>...]]` | `cr.npc.set` | Set key crates on Citizens NPCs (without an id: the NPC selected with `/npc select`). See [[NPC Crates]]. |
+| `/cr remove npc <crate>[,<crate>...] [<id>[,<id>...]]` | `cr.npc.remove` | Remove crates from NPCs |
 | `/cr claim` or `/cr claim menu` | `cr.claim` | Open your claim menu |
 | `/cr claim all` | `cr.claim.all` | Claim everything that fits in your inventory |
 | `/cr util item` | `cr.util.item` | Print the item string of the item in your hand |
 | `/cr util export` | `cr.util.export` | Export the item strings of a container's contents to a file |
 | `/cr admin menu` | `cr.admin.menu` | Open the admin menu |
+
+## NPC crate commands
+
+`/cnpc` (alias `/cratenpc`) manages [[NPC Crates]]. It needs Citizens. Find NPC ids with Citizens' `/npc list`.
+Comma-separated lists set or remove every crate on every NPC listed.
+
+| Command | Permission | What it does |
+|---|---|---|
+| `/cnpc set <id>[,<id>...] <crate>[,<crate>...]` | `cr.npc.set` | Set key crates on NPCs |
+| `/cnpc remove <id>[,<id>...] <crate>[,<crate>...]` | `cr.npc.remove` | Remove crates from NPCs |
+| `/cnpc list [<id>[,<id>...]]` | `cr.npc.list` | List the NPCs that have crates, and their crates |
 
 ## Defaults
 

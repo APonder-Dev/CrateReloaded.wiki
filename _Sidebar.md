@@ -30,7 +30,6 @@
 
 **Support the project**
 - [GitHub Sponsors](https://github.com/sponsors/APonder-Dev)
-- [Buy Me a Coffee](https://buymeacoffee.com/aponder.dev)
 
 **Developers**
 - [[Building from Source]]

@@ -42,7 +42,7 @@ CrateReloaded works on its own. These add features when installed:
 | [DecentHolograms](https://www.spigotmc.org/resources/96927/), [FancyHolograms](https://modrinth.com/plugin/fancyholograms) or CMI | Holograms above crate blocks (`holographic:` in the crate). FancyHolograms works with the mc121 and mc26 jars. FancyHolograms 2.12 itself needs a server running Java 25 (on 1.21.x, start the server with Java 25). Its holograms are text-only, so item lines show the item's name. |
 | Vault plus an economy plugin | `/cr buy` and the `buy:` section of a crate; `{money}` |
 | PlaceholderAPI | PlaceholderAPI placeholders in messages |
-| Citizens | Crates bound to NPCs, via the separate CrateReloadedNPC add-on |
+| Citizens | [[NPC Crates]]: click an NPC to open or preview its crates (built in, no add-on needed) |
 
 HolographicDisplays is **no longer supported**. If `config.yml` still says `hologram-plugin: 'HolographicDisplays'`,
 the log shows `Invalid input provided: HOLOGRAPHICDISPLAYS` and holograms are off. Switch to
