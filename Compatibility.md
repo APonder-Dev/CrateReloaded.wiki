@@ -1,28 +1,33 @@
 # Compatibility
 
-| Minecraft | Jar | Status |
-|---|---|---|
-| Paper 26.1.2 | `mc26` | **Supported with limitations**: in-game tests 17/17 on the current 2.4.0 jars |
-| Paper 26.3 | `mc26` | Experimental: starts, loads crates and reloads cleanly; not yet played in game |
-| Paper 26.1, 26.1.1, 26.2 | `mc26` | Not yet tested |
-| Paper 1.21.11 | `mc121` | **Supported with limitations**: in-game tests 15/15 on the first 2.4.0 jars |
-| Paper 1.21 – 1.21.10 | `mc121` | Not yet tested (jar compiled against 1.21.1) |
-| Paper 1.20.4 | `mc120` | **Supported with limitations**: in-game tests 15/15 on the first 2.4.0 jars (Java 17) |
-| Paper 1.20.1, 1.20.2, 1.20.5, 1.20.6 | `mc120` | Not yet tested (jar compiled against 1.20.1) |
-| Spigot (any version) | — | Not yet tested |
-| 1.19.4 and older | — | Unsupported |
+CrateReloaded 2.4.1 is one jar, `CrateReloaded-2.4.1.jar`, for Paper and Spigot from Minecraft 1.8.8 to 26.3.
 
-**What the in-game tests cover** on each supported version: binding crate blocks, opening a key crate without
-animation, a Roulette crate and a CSGO crate, an attempt to take items out of the running CSGO menu, quitting and
-rejoining mid-animation (exactly one claim, no double payout), opening a mystery crate, and
-`/cr give all … offline`, `always:()` rewards on instant and animated openings, and every other animation
+| Minecraft | Status |
+|---|---|
+| Paper 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.11, 26.3 | Tested on a real server with the 2.4.1 jar: starts, loads crates, binds a crate block, runs commands, reloads and stops cleanly |
+| Spigot 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.11 | Same as above |
+| Paper 1.20.4, 1.21.11, 26.1.2 | Also passed in-game tests on the 2.4.0 per-version jars (list below) |
+| Other versions from 1.8.8 to 26.x | Not yet tested on a real server; API use checked in CI (below) |
+| Newer than 26.3 | Starts with a warning that the version is untested |
+| Older than 1.8.8 | Unsupported: the plugin disables itself |
+
+Hologram plugins tested with the 2.4.1 jar: HolographicDisplays 2.4.9 (1.8.8, 1.12.2), HolographicDisplays 3.0.5
+(1.12.2, 1.16.5, 1.20.4) and DecentHolograms (1.8.8 - 26.3), including falling back to an installed one when the
+configured plugin is missing. FancyHolograms (Java 21+ only) and CMI were not tested with this jar.
+
+**Minecraft 1.8:** there is no particle API, so particle effects are skipped; sound, firework, jump, turn, sky
+rocket and bleed effects still play.
+
+**Every commit is checked in CI:** the jar must load on Java 8, the plugin's tests run with its classes on the
+1.21.11 and 26.3 APIs, and every server-API call in it is checked against the Spigot and Paper APIs of 1.8.8,
+1.12.2, 1.16.5, 1.20.4, 1.21.11 and 26.3. A call an older version lacks must be behind a version check.
+
+**Not tested in game with the 2.4.1 jar yet:** opening crates, menus and animations, hologram visuals and sounds.
+
+**What the earlier in-game tests covered** (2.4.0 jars, Paper 1.20.4, 1.21.11 and 26.1.2): binding crate blocks,
+opening a key crate without animation, a Roulette crate and a CSGO crate, an attempt to take items out of the
+running CSGO menu, quitting and rejoining mid-animation (exactly one claim, no double payout), opening a mystery
+crate, `/cr give all ... offline`, `always:()` rewards on instant and animated openings, and every other animation
 (CSGO_REVERSE, RECTANGLE, RECTANGLE_REVERSE, HEART, CSGO with the RANDOM ending).
-On 26.1.2 the current jars also cover holograms above bound crates (FancyHolograms) and running `/cr set` again
-on a block that already has the crate.
 
-**Not covered yet:** Vault, PlaceholderAPI, DecentHolograms and CMI holograms, and Citizens; supply crates; redeeming through the claim
-menu; Spigot.
-
-The current 2.4.0 jars (rebuilt 2026-11-27) also pass 253 automated tests on 1.21 and 26.x, and every release commit
-passes CI: lint, three test suites and three builds. If you downloaded 2.4.0 before 2026-11-27, download it again
-for the latest fixes; see the [changelog](https://github.com/APonder-Dev/CrateReloaded/blob/main/CHANGELOG.md).
+See the [changelog](https://github.com/APonder-Dev/CrateReloaded/blob/main/CHANGELOG.md) for what changed.

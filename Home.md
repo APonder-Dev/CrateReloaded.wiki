@@ -1,10 +1,10 @@
 # CrateReloaded Wiki
 
-CrateReloaded is a crate plugin for Paper servers. Players open **key**, **mystery** or **supply** crates and
+CrateReloaded is a crate plugin for Paper and Spigot servers. Players open **key**, **mystery** or **supply** crates and
 receive weighted rewards: items, commands or both. Openings can be animated (CSGO, Roulette, Rectangle, Heart…),
 and rewards that can't be delivered right away go to a **claim** menu.
 
-This wiki covers **CrateReloaded 2.4.0**, the multi-version modernization in
+This wiki covers **CrateReloaded 2.4.1**, the multi-version modernization in
 [APonder-Dev/CrateReloaded](https://github.com/APonder-Dev/CrateReloaded). Configuration written for 2.3.x keeps
 working.
 
@@ -19,7 +19,7 @@ working.
 - **Placeholders:** built-in variables, custom variables and PlaceholderAPI
 - **Translations:** eight bundled languages, all messages editable
 - **API** for other plugins
-- **Multi-version:** Minecraft 1.20, 1.21 and 26.x
+- **Multi-version:** one jar for Minecraft 1.8.8 to 26.x, Paper and Spigot ([[Compatibility]])
 
 ## Start here
 

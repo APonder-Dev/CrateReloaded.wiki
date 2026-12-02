@@ -16,12 +16,13 @@ Set `decimal-format` in `config.yml`, e.g. `'#.##'` for two decimals.
 ### Is anything locked behind a premium version?
 No. Item NBT (`{...}`), custom model data, `/cr util export` and every other feature are included.
 
-### The plugin disables itself at startup with "This CrateReloaded jar is the … build"
-You installed the jar for a different Minecraft line. Install the one named in the message ([[Installation]]).
+### The plugin disables itself at startup with "This CrateReloaded jar is the ... build"
+The server runs a Minecraft version CrateReloaded doesn't support (older than 1.8.8), or a 2.4.0 per-version jar
+is installed on another Minecraft line. Install `CrateReloaded-<version>.jar` from 2.4.1 or newer, which runs on
+1.8.8 - 26.x ([[Installation]]).
 
 ### `Invalid input provided: HOLOGRAPHICDISPLAYS`
-HolographicDisplays is no longer supported. Set `hologram-plugin: 'DecentHolograms'` (or `FancyHolograms` or `CMI`) and install that
-plugin.
+CrateReloaded 2.4.0 didn't support HolographicDisplays. 2.4.1 supports it again (2.x and 3.x): update the plugin.
 
 ### `Use of the three-letter time zone ID "PST" is deprecated`
 Set `timezone` to a region ID, e.g. `America/Los_Angeles` or `Europe/Oslo`.

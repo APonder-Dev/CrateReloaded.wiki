@@ -8,37 +8,47 @@ cd CrateReloaded
 ## Requirements
 
 - Maven 3.9+
-- The JDK for the jar you build: 25 (`mc26`), 21 (`mc121`) or 17 (`mc120`)
-- Python 3 for the bytecode check (optional)
+- JDK 25 (the jar is Java 8 bytecode; its FancyHolograms support is compiled for Java 21)
+- Python 3 for the checks below (optional)
 
-## Build a jar
-
-```bash
-mvn verify              # mc26, JDK 25, with tests
-mvn package -Pmc121     # 1.21 jar, JDK 21
-mvn package -Pmc120     # 1.20 jar, JDK 17
-```
-
-Output: `bukkit/target/CrateReloaded-<version>-<family>.jar`. Each family (and Paper API version) compiles into its own folders under `target/`, so switching `-P` without
-`clean` never reuses classes built for another family.
-
-| Family | Compiled against | Tests |
-|---|---|---|
-| `mc26` | Paper 26.3 build 249 (the newest MockBukkit supports; also compiles against build 261) | full suite |
-| `mc121` | Paper 1.21.1 | full suite, run against the 1.21.11 API (command below) |
-| `mc120` | Paper 1.20.1 | unit tests only (no MockBukkit exists for 1.20) |
-
-Run the 1.21 test suite with:
+## Build the jar
 
 ```bash
-mvn -Pmc121 verify -Dpaper.api.version=1.21.11-R0.1-SNAPSHOT -Deffectlib.paper.api.version=1.21.11-R0.1-SNAPSHOT
+mvn -Puniversal package
 ```
 
-Check that a jar, bundled libraries included, loads on its Java version:
+Output: `bukkit/target/CrateReloaded-<version>.jar`, for Minecraft 1.8.8 - 26.x. It is compiled against the Paper
+1.20.1 API with Java 8 bytecode; code for APIs that changed between versions lives in
+`bukkit/src/main/java/com/hazebyte/crate/cratereloaded/compat` and is chosen at runtime.
+
+Check that the jar, bundled libraries included, loads on Java 8 (the FancyHolograms classes are only loaded on
+Java 21+):
 
 ```bash
-python3 scripts/check-bytecode.py bukkit/target/CrateReloaded-2.4.0-mc121.jar 21
+python3 scripts/check-bytecode.py bukkit/target/CrateReloaded-2.4.1.jar 8 --allow com/hazebyte/crate/cratereloaded/provider/holographic/fancy/
 ```
+
+## Tests
+
+The plugin's tests need MockBukkit, which exists for 1.21+ only. After `mvn -Puniversal install`, run them with the
+universal jar's classes on the 1.21.11 and 26.3 APIs:
+
+```bash
+scripts/cross-version-test.sh mc121 1.21.11-R0.1-SNAPSHOT -Deffectlib.paper.api.version=1.21.11-R0.1-SNAPSHOT  # JDK 21
+scripts/cross-version-test.sh mc26 26.3.build.249-stable                                                       # JDK 25
+```
+
+Older versions are covered by the API scan: every server-API reference in the jar is checked against one
+version's API, and one it lacks fails unless it is listed in `scripts/api-scan-allow.txt` with the reason it is
+safe (it only runs after a version check):
+
+```bash
+scripts/api-classpath.sh org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT target/api-scan/cp-1.8.8.txt
+python3 scripts/api-scan.py bukkit/target/CrateReloaded-2.4.1.jar target/api-scan/cp-1.8.8.txt 1.8.8 scripts/api-scan-allow.txt
+```
+
+The `mc26`, `mc121` and `mc120` profiles (JDK 25, 21, 17) still build the older per-version jars and run their own
+test suites.
 
 ## Formatting
 
@@ -49,11 +59,12 @@ mvn -pl bukkit,common,nms spotless:apply   # fix
 
 ## Continuous integration
 
-Every push and pull request runs the lint, the three test suites and the three builds (with the bytecode check).
-Releases are only made from commits where all of them pass.
+Every push and pull request runs the lint, the `mc26`, `mc121` and `mc120` test suites, and the universal jar job
+(build, Java 8 bytecode check, tests on the 1.21.11 and 26.3 APIs, and the API scan against Spigot and Paper from
+1.8.8 to 26.3). Releases are only made from commits where all of them pass.
 
 ## Where version-specific code goes
 
-Shared code targets the lowest API of each family. Differences live in
+The jar is compiled against the Paper 1.20.1 API and runs on 1.8.8 - 26.x. Differences live in
 `bukkit/src/main/java/com/hazebyte/crate/cratereloaded/compat`. Look things up by `minecraft:` key or by
 capability detection rather than by Bukkit constant names, which change between versions.
