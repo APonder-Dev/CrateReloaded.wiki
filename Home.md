@@ -4,7 +4,7 @@ CrateReloaded is a crate plugin for Paper and Spigot servers. Players open **key
 receive weighted rewards: items, commands or both. Openings can be animated (CSGO, Roulette, Rectangle, Heart…),
 and rewards that can't be delivered right away go to a **claim** menu.
 
-This wiki covers **CrateReloaded 2.4.1**, the multi-version modernization in
+This wiki covers **CrateReloaded 2.4.2**, the multi-version modernization in
 [APonder-Dev/CrateReloaded](https://github.com/APonder-Dev/CrateReloaded). Configuration written for 2.3.x keeps
 working.
 

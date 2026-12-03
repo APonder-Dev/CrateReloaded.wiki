@@ -2,7 +2,7 @@
 
 ## 1. Download the jar
 
-From 2.4.1 there is **one jar for every version**: `CrateReloaded-2.4.1.jar`. It runs on Paper and Spigot from
+From 2.4.1 there is **one jar for every version**: `CrateReloaded-2.4.2.jar`. It runs on Paper and Spigot from
 Minecraft 1.8.8 to 26.3, on whatever Java the server already uses (8 or newer). If you used a 2.4.0 jar ending in
 `-mc26`, `-mc121` or `-mc120`, replace it with this one.
 

@@ -39,12 +39,12 @@ dependencies {
 }
 ```
 
-`main-SNAPSHOT` is the latest `main`. To pin a version, use a release tag from `v2.4.1` on (for example `v2.4.1`), or a
+`main-SNAPSHOT` is the latest `main`. To pin a version, use a release tag from `v2.4.1` on (for example `v2.4.2`), or a
 commit hash. The `v2.4.0` tag predates JitPack support. Use `provided` / `compileOnly`: CrateReloaded
 already contains the API on the server, so don't shade it into your plugin.
 
 To build it yourself instead, run `mvn -f api/pom.xml install` in the source tree and use
-`com.hazebyte:CrateReloadedAPI:2.4.1`.
+`com.hazebyte:CrateReloadedAPI:2.4.2`.
 
 In `plugin.yml`, add `depend: [CrateReloaded]` (or `softdepend`).
 
