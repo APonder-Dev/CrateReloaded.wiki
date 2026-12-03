@@ -1,24 +1,43 @@
 # Compatibility
 
-CrateReloaded 2.4.2 is one jar, `CrateReloaded-2.4.2.jar`, for Paper and Spigot from Minecraft 1.8.8 to 26.3.
+CrateReloaded 2.4.2 is one jar, `CrateReloaded-2.4.2.jar`, for Paper, Spigot and Folia from Minecraft 1.8.8 to 26.3, on Java 8 or newer.
 
 | Minecraft | Status |
 |---|---|
+| Folia 26.3, 1.21.11 | Tested on a real server with the 2.4.2 code: starts with crates bound to blocks in different regions, runs commands, simulations and reloads, and stops cleanly (details below) |
+| Paper 26.3 | Load-tested with the 2.4.2 code (details below) |
 | Paper 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.11, 26.3 | Tested on a real server with the 2.4.1 jar: starts, loads crates, binds a crate block, runs commands, reloads and stops cleanly |
 | Spigot 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.11 | Same as above |
 | Paper 1.20.4, 1.21.11, 26.1.2 | Also passed in-game tests on the 2.4.0 per-version jars (list below) |
-| Other versions from 1.8.8 to 26.x | Not yet tested on a real server; API use checked in CI (below) |
+| Other Paper and Spigot versions from 1.8.8 to 26.x | Not yet tested on a real server; API use checked in CI (below) |
+| Other Folia versions | Not yet tested; the plugin detects Folia at startup, whatever the version |
 | Newer than 26.3 | Starts with a warning that the version is untested |
 | Older than 1.8.8 | Unsupported: the plugin disables itself |
 
 Hologram plugins tested with the 2.4.1 jar: HolographicDisplays 2.4.9 (1.8.8, 1.12.2), HolographicDisplays 3.0.5
 (1.12.2, 1.16.5, 1.20.4) and DecentHolograms (1.8.8 - 26.3), including falling back to an installed one when the
-configured plugin is missing. FancyHolograms (Java 21+ only) and CMI were not tested with this jar.
+configured plugin is missing. FancyHolograms (Java 21+ only) and CMI were not tested with that jar. 2.4.2 changed
+how hologram lines are updated (animated lines, Folia scheduling); the hologram plugins have not been tested again
+with the 2.4.2 jar.
 
 **Folia:** supported from 2.4.2. Every scheduled task runs on Folia's global, region or entity
 scheduler. Crate particle effects (EffectLib) are off on Folia, with one log line; everything else works. Tested on
 Folia 26.3 and 1.21.11: starting with crates bound to blocks in different regions, commands, reloads, simulations
 and 10,000 claims in SQLite, with no tick over 51 ms outside reloads. Not yet played in game on Folia.
+
+**Load test (Paper 26.3, YAML claims):** 5,000 claims written in 10 seconds with no tick over 51 ms; 20 reloads in a
+row with memory and listener counts stable (the longest reload tick was 300 ms).
+
+## Features that need a newer server
+
+| Feature | Needs | On older servers |
+|---|---|---|
+| MiniMessage text (`<gradient:red:gold>`, `<#ff8800>`) | Paper 1.18.2+ | The text is shown as written, tags included; use `&` colour codes there |
+| Animated hologram lines (`<rainbow>`, `<gradient>`) | Paper 1.18.2+ | The line is shown as written, tags included |
+| In-game reward editor keeps comments when saving | 1.18.1+ | Saving works, but drops the comments in that crate file |
+| Crate particle effects (EffectLib) | Not Folia, not 1.8 | Off, with one log line on Folia; skipped on 1.8 |
+| FancyHolograms | Java 21+ | Another installed hologram plugin is used |
+| Open costs in money | Vault and an economy plugin | A crate with a money cost can't be opened; key and experience costs work everywhere |
 
 **Minecraft 1.8:** there is no particle API, so particle effects are skipped; sound, firework, jump, turn, sky
 rocket and bleed effects still play.
@@ -27,7 +46,9 @@ rocket and bleed effects still play.
 1.21.11 and 26.3 APIs, and every server-API call in it is checked against the Spigot and Paper APIs of 1.8.8,
 1.12.2, 1.16.5, 1.20.4, 1.21.11 and 26.3. A call an older version lacks must be behind a version check.
 
-**Not tested in game with the 2.4.1 jar yet:** opening crates, menus and animations, hologram visuals and sounds.
+**Not tested in game with the 2.4.2 jar yet:** opening crates, the reward editor, menus and animations, hologram
+visuals and sounds, MiniMessage text, and open costs. MySQL claim storage has not been tried against a real MySQL
+server.
 
 **What the earlier in-game tests covered** (2.4.0 jars, Paper 1.20.4, 1.21.11 and 26.1.2): binding crate blocks,
 opening a key crate without animation, a Roulette crate and a CSGO crate, an attempt to take items out of the
