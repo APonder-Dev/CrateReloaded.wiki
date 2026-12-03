@@ -69,4 +69,14 @@ item string is split.
 
 ## PlaceholderAPI
 
-With PlaceholderAPI installed, its placeholders work in messages as well.
+With PlaceholderAPI installed, its placeholders (`%vault_eco_balance%`) work in reward commands, items and messages,
+broadcasts and preview items and buttons, filled in for the player who opens or views the crate.
+
+## MiniMessage
+
+On Paper 1.18.2 and newer, crate text may use [MiniMessage](https://docs.advntr.dev/minimessage/format.html)
+formatting next to `&` colour codes: `<gradient:red:gold>Jackpot</gradient>`, `<#ff8800>`, `<bold>`. It works in
+item names and lore, messages, broadcasts and holograms. On older servers the text is shown as written.
+
+Hologram lines with `<rainbow>` or `<gradient:...>` move their colours, every `crate.hologram.animation-speed`
+ticks (default 4, `0` = still).

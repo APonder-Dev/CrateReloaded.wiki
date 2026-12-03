@@ -15,6 +15,11 @@ Hologram plugins tested with the 2.4.1 jar: HolographicDisplays 2.4.9 (1.8.8, 1.
 (1.12.2, 1.16.5, 1.20.4) and DecentHolograms (1.8.8 - 26.3), including falling back to an installed one when the
 configured plugin is missing. FancyHolograms (Java 21+ only) and CMI were not tested with this jar.
 
+**Folia:** supported from the release after 2.4.1. Every scheduled task runs on Folia's global, region or entity
+scheduler. Crate particle effects (EffectLib) are off on Folia, with one log line; everything else works. Tested on
+Folia 26.3 and 1.21.11: starting with crates bound to blocks in different regions, commands, reloads, simulations
+and 10,000 claims in SQLite, with no tick over 51 ms outside reloads. Not yet played in game on Folia.
+
 **Minecraft 1.8:** there is no particle API, so particle effects are skipped; sound, firework, jump, turn, sky
 rocket and bleed effects still play.
 

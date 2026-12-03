@@ -50,6 +50,29 @@ claim:
 
 `{lore}` inserts the reward's own lore. `{date}` uses `date-format` and `timezone`.
 
+### Storage
+
+```yaml
+claim:
+  storage:
+    type: yaml        # yaml, sqlite or mysql
+    table: cratereloaded_claims
+    mysql:
+      host: localhost
+      port: 3306
+      database: minecraft
+      username: root
+      password: ''
+      properties: 'useSSL=false&characterEncoding=utf8'
+```
+
+- `yaml` (default): one file per player in `plugins/CrateReloaded/claims/`.
+- `sqlite`: one file, `claims.db`.
+- `mysql`: a database several servers can share, so a claim made on one server can be collected on another.
+
+A change takes effect on restart. Existing YAML claims are not moved to the database. If the database can't be
+reached, the plugin logs a warning and keeps claims in YAML.
+
 ## Reliability notes
 
 - All claim reads and writes run in order on one dedicated thread, and are flushed to disk when the plugin

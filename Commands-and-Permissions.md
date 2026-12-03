@@ -12,10 +12,13 @@ The base command is `/crate`, alias `/cr`. `<>` = required, `[]` = optional.
 | `/cr preview <crate>` | `cr.preview` | Open the reward preview |
 | `/cr give to <player> <crate> [amount] [online\|offline]` | `cr.give.to` | Give crates or keys. `offline` puts them in the player's claims (works for offline players). |
 | `/cr give all <crate> [amount] [online\|offline]` | `cr.give.all` | Give to every online player. `offline` puts them in each player's claims. |
-| `/cr open <player> <crate>` | `cr.open` | Force-open a crate for a player |
+| `/cr open <player> <crate>` | `cr.open` | Open a crate for a player, without a key or the crate's requirements. An offline player gets the rewards as a claim. |
+| `/cr simulate <crate> [openings]` | `cr.simulate` | Open a crate many times (default 1000) without giving anything; shows how often each reward was won and saves a CSV in `simulations/` |
+| `/cr toggle [on\|off]` | `cr.toggle` | Hide or show crate broadcasts for yourself |
+| `/cr edit <crate>` | `cr.edit` | Edit the crate's rewards and chances in a menu, see [[Rewards#in-game-editor]] |
 | `/cr buy <crate> [amount]` | `cr.buy` | Buy a crate with money (needs Vault and `buy.enabled` on the crate) |
 | `/cr set <crate> [world:x,y,z]` | `cr.block.set` | Bind a key crate to the block you look at (or the given location). Players only. If the block already has that crate, you're told so. |
-| `/cr remove <crate> [world:x,y,z]` | `cr.remove.block` | Unbind one crate from a block |
+| `/cr remove [crate] [world:x,y,z]` | `cr.remove.block` | Unbind a crate from a block. Without a name, the block's only crate is removed; with several, the chat lists them to click. Alias `/cr unset`. |
 | `/cr remove all [world:x,y,z]` | `cr.remove.block.all` | Unbind every crate from a block |
 | `/cr set npc <crate>[,<crate>...] [<id>[,<id>...]]` | `cr.npc.set` | Set key crates on Citizens NPCs (without an id: the NPC selected with `/npc select`). See [[NPC Crates]]. |
 | `/cr remove npc <crate>[,<crate>...] [<id>[,<id>...]]` | `cr.npc.remove` | Remove crates from NPCs |
@@ -38,8 +41,8 @@ Comma-separated lists set or remove every crate on every NPC listed.
 
 ## Defaults
 
-`plugin.yml` declares no permission defaults, so every permission above is **op only** until you grant it with
-a permissions plugin (for example LuckPerms). Typical player setup:
+Every permission above is **op only** until you grant it with a permissions plugin (for example LuckPerms),
+except `cr.toggle`, which every player has. Typical player setup:
 
 ```
 cr.claim
@@ -48,8 +51,8 @@ cr.preview
 cr.list
 ```
 
-**Opening a crate needs no permission.** Anyone holding a key (key crates) or the crate item (mystery and supply
-crates) can use it.
+**Opening a crate needs no permission** unless the crate sets `open-permission` ([[Crates#open-requirements]]).
+Anyone holding a key (key crates) or the crate item (mystery and supply crates) can use it.
 
 ## Reward permissions
 

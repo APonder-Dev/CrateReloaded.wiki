@@ -27,8 +27,13 @@ reward:
 | `unique:()` | no | Can't be won twice in the same opening |
 | `always:()` | no | Given on every opening, in addition to the random rewards. Animated crates give it together with the reward the animation lands on. |
 | `permission:(node)` | yes | See [Permissions](#permissions) |
+| `require-permission:(node)` | yes | Only players with every listed permission can win the reward |
+| `win-effect:(key)` | yes | Plays the crate's effect with that key when the reward is won ([[Effects]], category `PRIZE`) |
 
 Spaces inside a value are written as `_` in item names and lore (see [[Item Format]]).
+
+Other plugins can add their own tags (for example `points:(25)`), see [[Developer API]]. An unknown tag is kept with
+the reward, so it still works after the plugin that handles it is installed.
 
 The tag names `append`, `onetime`, `onopen` and `noduplicate` are recognised but **not applied**: the log reports an invalid tag. Use `broadcast`, `permission`, `msg` and `unique` instead.
 
@@ -59,3 +64,18 @@ all of them.
    one slot each.
 2. If the inventory is full: into the player's **claims** when `claim.enable: true` ([[Claims]]), otherwise
    dropped at the player's feet, split into legal stacks.
+
+## In-game editor
+
+`/cr edit <crate>` (`cr.edit`), or *Edit rewards* in `/cr admin menu`, shows the crate's rewards with their chances:
+
+- Left / right click: chance +1 / -1. With shift: +10 / -10.
+- Drop key (Q): remove the reward.
+- Click an item in your own inventory: add it as an item reward with `chance:(1)`. You keep the item.
+- *Save* writes the `reward.rewards` list to the crate's file and reloads the plugin. *Discard*, or closing the menu,
+  changes nothing.
+
+Lines are saved exactly as written, except the `chance:()` of a reward whose chance you changed. Crates that use
+the `rewards:` section format are edited in the file. On servers before 1.18.1 saving drops the comments in that
+crate's file.
+

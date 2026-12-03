@@ -55,6 +55,10 @@ crates on NPC 3 and on NPC 4.
 /cnpc list <id>,<id>...
 ```
 
+Each NPC is listed with only the crates set on it. The first 2.4.1 download showed every crate on the server for each
+NPC instead (which crates the NPC opens was not affected); download 2.4.1 again from
+[Releases](https://github.com/APonder-Dev/CrateReloaded/releases) to fix it.
+
 ## Using /crate instead
 
 The same can be done with `/crate`. Leave out the NPC id to use the NPC you selected with Citizens' `/npc select`:
@@ -93,7 +97,8 @@ CrateReloaded.
    `npcs.yml` once, and logs how many it imported.
 
 While the add-on is still installed, CrateReloaded's NPC crates and `/cnpc` stay off (so clicks aren't handled twice),
-and the log asks you to remove it.
+and the log asks you to remove it. Warnings such as `Plugin 'CrateReloadedNPC' is creating timing 'Command: cnpc'`
+also mean the add-on is still installed: the `/cnpc` you run is then the add-on's, not CrateReloaded's.
 
 ## For developers
 

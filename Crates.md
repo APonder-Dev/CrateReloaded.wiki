@@ -61,11 +61,43 @@ FoodKey:
 | `end-animation` | What happens after the animation: `BLANK` or `RANDOM` |
 | `holographic` | Hologram lines above bound blocks (needs DecentHolograms, FancyHolograms or CMI). `{lore:N}` inserts lore line N of the item. |
 | `confirmation` | Optional "Are you sure?" menu with its own buttons. Defaults come from `config.yml` (`crate.buttons.accept` / `decline`). |
-| `preview` | `enabled` and `rows` of the preview menu. Pages are added automatically. |
+| `preview` | `enabled` and `rows` of the preview menu. Pages are added automatically. Also `hide-unavailable`, `lore` and `buttons`, see [Preview](#preview). |
+| `open-permission` / `open-cost` | Who can open the crate and what an opening takes, see [Open requirements](#open-requirements) |
 | `buy` | `enabled` and `cost` for `/cr buy` (needs Vault) |
 | `message.open` / `message.broadcast` | Sent to the opener / the whole server on opening |
 | `effect` | Particles and sounds, see [[Effects]] |
 | `reward` | `minimum-rewards`, `maximum-rewards` and the `rewards` list, see [[Rewards]] |
+
+## Open requirements
+
+```yaml
+ExampleKey:
+    open-permission: crates.open.example   # only players with this permission can open it
+    open-cost:                             # what one opening takes, besides the key itself
+        keys: 3                            # keys of this crate per opening (default 1)
+        xp-levels: 5                       # experience levels
+        money: 100                         # needs Vault and an economy plugin
+```
+
+A player who lacks something is told what is missing, and nothing is taken. `/cr open` skips these checks.
+
+## Preview
+
+```yaml
+    preview:
+        hide-unavailable: true             # leave out rewards the viewer can't win (permission:() / require-permission:())
+        lore:                              # added to every reward, in the preview only
+            - '&7Get keys with /vote'
+        buttons:                           # bottom row, slots 0-2 and 6-8
+            vote:
+                slot: 0
+                item: 'BOOK 1 name:&eHow_to_get_keys'
+                commands:                  # 'player: ...', 'console: ...' or 'message: ...'
+                    - 'player: vote'
+                close: true                # close the preview after the click
+```
+
+The commented `ExampleKey` at the end of the bundled `crate.yml` shows these settings together.
 
 ## Animations
 

@@ -28,6 +28,7 @@ effect:
 | `REWARD` | When the player receives rewards |
 | `PUSHBACK` | When a player is pushed back from a crate block without a key |
 | `INSPECT` | When a player previews or inspects a crate |
+| `PRIZE` | Only when a reward with `win-effect:(key)` naming this effect is won ([[Rewards]]) |
 
 ## Class: what it looks like
 

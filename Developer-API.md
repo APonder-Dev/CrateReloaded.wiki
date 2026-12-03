@@ -68,6 +68,25 @@ boolean clickable = npcs.isAvailable();             // false while Citizens isn'
 
 Claim methods return `CompletableFuture`s; storage runs on its own thread. Don't block the main thread on them.
 
+## Custom reward tags
+
+Add your own reward tag, for example `points:(25)`:
+
+```java
+@Override
+public void onEnable() {
+    RewardTags.register(this, "points", (player, reward, values) -> {
+        int points = Integer.parseInt(values.get(0));   // values are split on commas
+        myPoints.add(player, points);
+    });
+}
+```
+
+The handler runs on the main thread when a player receives a reward with the tag, on opening or when claiming it
+later. Crates may load before your plugin: unknown tags are kept on the reward, so registering in `onEnable` is
+enough. Tag names are letters, digits, `_` and `-`, and can't be a built-in tag. Your tags are removed when your
+plugin is disabled. `Reward#getCustomTags()` returns the custom tags of a reward.
+
 ## Events
 
 | Event | Fired when | Cancellable |

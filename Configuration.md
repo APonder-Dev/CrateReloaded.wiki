@@ -17,6 +17,8 @@ changes with `/cr reload`. A key missing from your file uses its default.
 | `logger.enable` / `format` / `level` | `true` / `json` / `fine` | File log of crate activity |
 | `error-reporting.enable` | `true` | Report errors to the log |
 | `custom-variables` | — | Your own placeholders, see [[Variables]] |
+| `message-cooldown` | `0` | Seconds before the same "need a key", "wrong key", "inventory full" or cooldown message is sent to a player again. `0` = every time. |
+| `give-console-output` | `all` | What `/cr give` tells the console: `all`, `failures` or `none`. Players who run it always see the result. |
 
 ## Creative safety
 
@@ -27,7 +29,8 @@ changes with `/cr reload`. A key missing from your file uses its default.
 
 ## Claims
 
-See [[Claims]] for `claim.enable`, `claim.limit`, `claim.menu`, `claim.reminder.*` and `claim.format.*`.
+See [[Claims]] for `claim.enable`, `claim.limit`, `claim.menu`, `claim.reminder.*`, `claim.format.*` and
+`claim.storage.*` (YAML, SQLite or MySQL).
 
 ## Crates (`crate:` section)
 
@@ -49,6 +52,8 @@ See [[Claims]] for `claim.enable`, `claim.limit`, `claim.menu`, `claim.reminder.
 | `buttons.csgo-top` / `csgo-bot` | items | Markers above and below the CSGO winning slot |
 | `pushback.enabled` / `x` / `y` / `z` | `true` / `1.0` | Push players away from a crate block they use without a key |
 | `hologram.x` / `y` / `z` | `0.0` | Hologram offset from the default position (centred, one block above) |
+| `hologram.animation-speed` | `4` | Ticks between colour steps of hologram lines with MiniMessage `<rainbow>` or `<gradient>`. Paper 1.18.2+. `0` = still. |
+| `lag-compensation` | `true` | Below 20 TPS, animation frames come sooner so animations keep their pace. Frames and prize are unchanged. |
 
 ## Messages and translations
 
