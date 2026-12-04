@@ -41,6 +41,7 @@ keeps working.
 | I want to… | Page |
 |---|---|
 | Install the plugin | [[Installation]] |
+| See what crates look like in game | [[Screenshots]] |
 | Try the bundled example crates | [[Getting Started]] |
 | Upgrade from 2.3.x | [[Upgrading to 2.4]] |
 | See every command and permission | [[Commands and Permissions]] |

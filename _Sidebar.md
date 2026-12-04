@@ -19,6 +19,7 @@
 - [[NPC Crates]]
 
 **Reference**
+- [[Screenshots]]
 - [[Compatibility]]
 - [[Enchantments and Potions]]
 - [[FAQ and Troubleshooting]]
