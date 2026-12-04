@@ -66,7 +66,7 @@ claim:
       properties: 'useSSL=false&characterEncoding=utf8'
 ```
 
-- `yaml` (default): one file per player in `plugins/CrateReloaded/claims/`.
+- `yaml` (default): one file per player in `plugins/CrateReloaded/claim/`.
 - `sqlite`: one file, `claims.db`.
 - `mysql`: a database several servers can share, so a claim made on one server can be collected on another.
 
