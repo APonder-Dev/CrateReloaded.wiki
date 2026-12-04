@@ -36,14 +36,17 @@ The target block is air, or the chunk isn't loaded. Look at a solid block within
 - The key must match the crate's `item:` (material, name and lore at `crate.compare: 0`). Renamed or edited keys
   don't match.
 - `cooldown` limits how often a player can use crates.
+- With `open-permission` or `open-cost` on the crate, the player is told what's missing, e.g. "You do not have
+  permission to open …" or "You need … to open …" ([[Crates]]).
+- A key shared by several crates opens the crate bound to the clicked block (2.4.2).
 
 ### A player left during an animation. Did they lose the reward?
 No. The prize is saved as a claim when the animation starts and kept if the animation can't finish. They're told
 on join and collect it with `/cr claim` ([[Claims]]).
 
 ### "Prize pool is empty for player …"
-Every reward was filtered out: all `chance:(0)`, all blocked by `permission:` for that player, or more
-`unique:()` rewards needed than exist. Add rewards or lower `maximum-rewards`.
+Every reward was filtered out: all `chance:(0)`, all blocked by `permission:` or `require-permission:()` for that
+player, or more `unique:()` rewards needed than exist. Add rewards or lower `maximum-rewards`.
 
 ### `always:()` rewards aren't given on an animated crate
 That was a bug in 2.3.x: `always:()` rewards were never given on any crate (#494, #397). 2.4.0 gives them on
@@ -52,6 +55,46 @@ every opening, animated or not. If they're still missing, check the reward's `pe
 ### "Claim … has N reward(s) that could not be parsed; kept on disk"
 A stored claim refers to something this server can't read (for example a material from another version). It is
 kept in `claim/<uuid>.yml`. Fix or remove the entry by hand.
+
+### Players can't open a crate with a money cost
+`open-cost` in money needs Vault and an economy plugin. Without them, the player's balance counts as 0 and the
+crate can't be opened. Key and experience costs work without Vault.
+
+### Chat is flooded with "need a key" or "inventory full"
+Set `message-cooldown` in `config.yml` to the number of seconds before the same message is sent again ([[Configuration]]).
+
+### `/cr give` fills the console
+Set `give-console-output` to `failures` or `none` ([[Configuration]]). Players who run it still see the result.
+
+### Players want to hide crate broadcasts
+They can run `/cr toggle` (`cr.toggle`, everyone by default). To stop that, negate `cr.toggle` in your permissions
+plugin.
+
+### MiniMessage tags like `<gradient:…>` show as plain text
+MiniMessage needs Paper 1.18.2 or newer. On Spigot and older Paper the text is shown as written: use `&` colour
+codes there. The same goes for `<rainbow>` and `<gradient>` hologram lines, which also need
+`crate.hologram.animation-speed` above `0` to move.
+
+### No particle effects on Folia
+Expected: the log says "Folia server: crate particle effects are off. Everything else works." Sounds and the
+rest of the plugin work as usual ([[Compatibility]]).
+
+### "Could not use the mysql claim storage; claims are stored in YAML files instead"
+The database couldn't be reached at startup (for `sqlite` the message says sqlite; for MySQL: wrong host, port, database, user or password in `claim.storage`), so
+claims are kept in `claim/<uuid>.yml` for now. Fix the settings and restart. Claims stored in YAML meanwhile are not
+moved to the database ([[Claims]]).
+
+### The reward editor says the crate "uses the rewards: section format"
+`/cr edit` only edits crates whose rewards are a `reward.rewards` list. Crates written with the `rewards:` section
+format are edited in the file.
+
+### Saving in the reward editor removed the comments from my crate file
+On servers older than 1.18.1, Bukkit can't keep YAML comments, so saving rewrites the file without them. Back up
+crate files you have commented before editing them in game there.
+
+### Testing how often rewards are won
+`/cr simulate <crate> [openings]` (`cr.simulate`) opens a crate many times without giving anything, shows how
+often each reward was won and saves a CSV in `plugins/CrateReloaded/simulations/`.
 
 ### Players hear other players opening crates
 Set `crate.private-sounds: true` ([[Effects]]).
