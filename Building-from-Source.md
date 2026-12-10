@@ -25,7 +25,7 @@ Check that the jar, bundled libraries included, loads on Java 8 (the FancyHologr
 Java 21+):
 
 ```bash
-python3 scripts/check-bytecode.py bukkit/target/CrateReloaded-2.4.2.jar 8 --allow com/hazebyte/crate/cratereloaded/provider/holographic/fancy/
+python3 scripts/check-bytecode.py bukkit/target/CrateReloaded-2.4.3.jar 8 --allow com/hazebyte/crate/cratereloaded/provider/holographic/fancy/
 ```
 
 ## Tests
@@ -44,7 +44,7 @@ safe (it only runs after a version check):
 
 ```bash
 scripts/api-classpath.sh org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT target/api-scan/cp-1.8.8.txt
-python3 scripts/api-scan.py bukkit/target/CrateReloaded-2.4.2.jar target/api-scan/cp-1.8.8.txt 1.8.8 scripts/api-scan-allow.txt
+python3 scripts/api-scan.py bukkit/target/CrateReloaded-2.4.3.jar target/api-scan/cp-1.8.8.txt 1.8.8 scripts/api-scan-allow.txt
 ```
 
 The `mc26`, `mc121` and `mc120` profiles (JDK 25, 21, 17) still build the older per-version jars and run their own

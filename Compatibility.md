@@ -1,9 +1,11 @@
 # Compatibility
 
-CrateReloaded 2.4.2 is one jar, `CrateReloaded-2.4.2.jar`, for Paper, Spigot and Folia from Minecraft 1.8.8 to 26.3, on Java 8 or newer.
+CrateReloaded 2.4.3 is one jar, `CrateReloaded-2.4.3.jar`, for Paper, Spigot and Folia from Minecraft 1.8.8 to 26.3, on Java 8 or newer.
+2.4.3 only fixes crate loading and the confirmation menu, so the results of the earlier releases below still apply.
 
 | Minecraft | Status |
 |---|---|
+| Paper 26.3 | Tested on a real server with the 2.4.3 jar: starts, loads all 14 test crates (one with 105 rewards), lists crates, reloads and stops cleanly |
 | Folia 26.3, 1.21.11 | Tested on a real server with the 2.4.2 code: starts with crates bound to blocks in different regions, runs commands, simulations and reloads, and stops cleanly (details below) |
 | Paper 26.3 | Load-tested with the 2.4.2 code (details below) |
 | Paper 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.11, 26.3 | Tested on a real server with the 2.4.1 jar: starts, loads crates, binds a crate block, runs commands, reloads and stops cleanly |
@@ -39,6 +41,9 @@ row with memory and listener counts stable (the longest reload tick was 300 ms).
 | FancyHolograms | Java 21+ | Another installed hologram plugin is used |
 | Open costs in money | Vault and an economy plugin | A crate with a money cost can't be opened; key and experience costs work everywhere |
 
+**Large crates:** a crate can have any number of rewards. The preview shows 45 a page with *Next* and *Back*
+buttons; `preview.rows` can be at most 6.
+
 **Minecraft 1.8:** there is no particle API, so particle effects are skipped; sound, firework, jump, turn, sky
 rocket and bleed effects still play.
 
@@ -46,9 +51,12 @@ rocket and bleed effects still play.
 1.21.11 and 26.3 APIs, and every server-API call in it is checked against the Spigot and Paper APIs of 1.8.8,
 1.12.2, 1.16.5, 1.20.4, 1.21.11 and 26.3. A call an older version lacks must be behind a version check.
 
-**Not tested in game with the 2.4.2 jar yet:** opening crates, the reward editor, menus and animations, hologram
-visuals and sounds, MiniMessage text, and open costs. MySQL claim storage has not been tried against a real MySQL
-server.
+**Played in game with the 2.4.3 fixes** (Paper 26.3): the confirmation menu, *Yes* and *No*, including creative mode
+with the key in the inventory, and opening a crate through it.
+
+**Not tested in game with the 2.4.3 jar yet:** other ways of opening crates, the reward editor, other menus and
+animations, hologram visuals and sounds, MiniMessage text, and open costs. MySQL claim storage has not been tried
+against a real MySQL server.
 
 **What the earlier in-game tests covered** (2.4.0 jars, Paper 1.20.4, 1.21.11 and 26.1.2): binding crate blocks,
 opening a key crate without animation, a Roulette crate and a CSGO crate, an attempt to take items out of the

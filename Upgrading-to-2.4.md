@@ -1,11 +1,11 @@
 # Upgrading to 2.4
 
-2.4.x (2.4.0, 2.4.1 and 2.4.2) reads the same `config.yml`, crate files (`crates/*.yml`), block locations and claim
+2.4.x (2.4.0 to 2.4.3) reads the same `config.yml`, crate files (`crates/*.yml`), block locations and claim
 files as 2.3.x. **Nothing is rewritten on upgrade.** This page covers upgrading from 2.3.x and between 2.4 releases.
 Steps:
 
 1. Back up `plugins/CrateReloaded/`.
-2. Replace the old jar with `CrateReloaded-2.4.2.jar`, the one jar for every Minecraft version ([[Installation]]).
+2. Replace the old jar with `CrateReloaded-2.4.3.jar`, the one jar for every Minecraft version ([[Installation]]).
    Remove 2.4.0 jars ending in `-mc26`, `-mc121` or `-mc120`.
 3. Start the server and read the log for CrateReloaded warnings.
 

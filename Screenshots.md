@@ -73,7 +73,7 @@ closes the menu; `accept-button` and `decline-button` set the two items. See
 [Crates](https://github.com/APonder-Dev/CrateReloaded/wiki/Crates).
 
 > [!NOTE]
-> In 2.4.2 this setting is ignored and the crate opens straight away. It works from the next release.
+> In 2.4.2 this setting is ignored and the crate opens straight away. It works from 2.4.3.
 
 ![Confirmation menu](images/menu-confirmation.png)
 

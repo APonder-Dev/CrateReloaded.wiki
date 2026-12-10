@@ -4,9 +4,14 @@ CrateReloaded is a crate plugin for Paper, Spigot and Folia servers. Players ope
 receive weighted rewards: items, commands or both. Openings can be animated (CSGO, Roulette, Rectangle, Heart…),
 and rewards that can't be delivered right away go to a **claim** menu.
 
-This wiki covers **CrateReloaded 2.4.2**, the multi-version modernization in
+This wiki covers **CrateReloaded 2.4.3**, the multi-version modernization in
 [APonder-Dev/CrateReloaded](https://github.com/APonder-Dev/CrateReloaded). Configuration written for 2.3.x and 2.4.x
 keeps working.
+
+## New in 2.4.3
+
+- **Fixes:** crates with more than 54 rewards load again, with a paged preview, and `confirmation.enabled` opens
+  the confirmation menu ([2.4.3 release](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.3)).
 
 ## New in 2.4.2
 
@@ -64,7 +69,7 @@ keeps working.
 
 ## Quick start
 
-1. Put `CrateReloaded-2.4.2.jar` in your `plugins` folder ([[Installation]]) and start the server once.
+1. Put `CrateReloaded-2.4.3.jar` in your `plugins` folder ([[Installation]]) and start the server once.
 2. Edit `plugins/CrateReloaded/crates/crate.yml`. The bundled file has a working example of every crate type and
    animation; see [[Getting Started]].
 3. `/cr reload`
