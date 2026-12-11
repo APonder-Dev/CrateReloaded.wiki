@@ -28,6 +28,7 @@
 - [Ask a question](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a)
 - [Report a bug](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml)
 - [Report a compatibility problem](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=compatibility.yml)
+- [Fix a translation](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=translation.yml)
 - [Suggest an idea](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas)
 - [Report a security problem](https://github.com/APonder-Dev/CrateReloaded/security/advisories/new)
 - [[Contributing]]

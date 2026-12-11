@@ -78,14 +78,33 @@ keeps working.
 ## Get help
 
 - **Questions** about setup, config or permissions: ask in [Discussions Q&A](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a).
+  Check [[FAQ and Troubleshooting]] first.
 - **Bugs:** use the [bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml).
-  If the plugin won't start, or clashes with a server version or another plugin, use the
+- **Won't start, or clashes with a server version or another plugin:** use the
   [compatibility report](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=compatibility.yml).
-  Fixed issues stay open until you confirm the fix works.
+- **Wrong or missing message in a language:** use the
+  [translation form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=translation.yml), or see [[Translating]].
 - **Ideas:** post them in [Discussions Ideas](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas), where others can upvote them.
 - **Security problems** (such as a way to duplicate rewards): report them
   [privately](https://github.com/APonder-Dev/CrateReloaded/security/advisories/new), never in a public issue.
-- **Contributing:** answers, wiki fixes, translations and pull requests are all welcome. See [[Contributing]].
+
+New issues are labelled from the form and reviewed. A fixed issue gets `awaiting feedback` and stays open until the
+reporter confirms the fix works. [[Contributing]] explains each step.
+
+## Contributing
+
+Everyone is welcome to help: answering questions, improving the wiki, translating messages or sending pull requests.
+In short:
+
+1. Fork, branch off `main`, and keep each pull request to one fix or feature, with tests.
+2. Run `mvn -pl bukkit,common,nms spotless:apply` and `mvn verify` before pushing.
+3. Add a line under `## [Unreleased]` in `CHANGELOG.md` for anything a server owner would notice.
+4. Link issues with `Refs #123`, not `Fixes #123`, so they stay open until the fix is confirmed.
+
+Issues marked `good first issue` or `help wanted` are a good place to start. [[Contributing]] and
+[CONTRIBUTING.md](https://github.com/APonder-Dev/CrateReloaded/blob/main/CONTRIBUTING.md) have the details, and
+everyone taking part follows the
+[code of conduct](https://github.com/APonder-Dev/CrateReloaded/blob/main/CODE_OF_CONDUCT.md).
 
 ## Support the project
 
