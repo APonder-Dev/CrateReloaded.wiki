@@ -27,7 +27,10 @@
 **Help**
 - [Ask a question](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a)
 - [Report a bug](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml)
+- [Report a compatibility problem](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=compatibility.yml)
 - [Suggest an idea](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas)
+- [Report a security problem](https://github.com/APonder-Dev/CrateReloaded/security/advisories/new)
+- [[Contributing]]
 
 **Support the project**
 - [GitHub Sponsors](https://github.com/sponsors/APonder-Dev)

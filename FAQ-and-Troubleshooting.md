@@ -112,4 +112,6 @@ Server console, plus a file log if `logger.enable: true`. Include the full stack
 ### Still stuck?
 Ask in [Discussions Q&A](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a), or, if it's a bug, fill in the
 [bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml). Include your jar name, `/version`, the crate config and
-the full error from the log.
+the full error from the log. If the plugin won't start or clashes with another plugin, use the
+[compatibility report](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=compatibility.yml) instead.
+See [[Contributing]] for what happens after you report.

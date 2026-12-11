@@ -79,8 +79,13 @@ keeps working.
 
 - **Questions** about setup, config or permissions: ask in [Discussions Q&A](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/q-a).
 - **Bugs:** use the [bug report form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=bug_report.yml).
+  If the plugin won't start, or clashes with a server version or another plugin, use the
+  [compatibility report](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=compatibility.yml).
+  Fixed issues stay open until you confirm the fix works.
 - **Ideas:** post them in [Discussions Ideas](https://github.com/APonder-Dev/CrateReloaded/discussions/categories/ideas), where others can upvote them.
-- **Contributing:** answers, wiki fixes, translations and pull requests are all welcome.
+- **Security problems** (such as a way to duplicate rewards): report them
+  [privately](https://github.com/APonder-Dev/CrateReloaded/security/advisories/new), never in a public issue.
+- **Contributing:** answers, wiki fixes, translations and pull requests are all welcome. See [[Contributing]].
 
 ## Support the project
 

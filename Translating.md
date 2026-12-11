@@ -29,3 +29,6 @@ from `core_en.properties` in the jar (or from the repository) into your file.
 
 Translations are welcome as pull requests to
 [APonder-Dev/CrateReloaded](https://github.com/APonder-Dev/CrateReloaded) (`bukkit/src/main/resources/messages/`).
+Keep keys and placeholders such as `{p}` and `{crate}` unchanged, and add a new key to every language file.
+If you'd rather not make a pull request, report a wrong or missing message with the
+[translation form](https://github.com/APonder-Dev/CrateReloaded/issues/new?template=translation.yml).

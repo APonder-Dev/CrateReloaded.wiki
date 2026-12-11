@@ -61,7 +61,7 @@ mvn -pl bukkit,common,nms spotless:apply   # fix
 
 Every push and pull request runs the lint, the `mc26`, `mc121` and `mc120` test suites, and the universal jar job
 (build, Java 8 bytecode check, tests on the 1.21.11 and 26.3 APIs, and the API scan against Spigot and Paper from
-1.8.8 to 26.3). Releases are only made from commits where all of them pass.
+1.8.8 to 26.3). Releases are only made from commits where all of them pass. To send a change, see [[Contributing]].
 
 ## Where version-specific code goes
 
