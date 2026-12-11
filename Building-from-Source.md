@@ -65,6 +65,8 @@ Every push and pull request runs the lint, the `mc26`, `mc121` and `mc120` test 
 
 Each job keeps its own Maven cache, saved only when the job passes, so a normal run downloads almost nothing. A
 change to any `pom.xml` starts the caches over: the next run downloads everything once (a few minutes per job).
+With the caches, every job finishes in under 2.5 minutes. Dependabot keeps the GitHub Actions used by the
+workflows up to date with a monthly pull request.
 
 ### Downloads and rate limits
 
@@ -74,7 +76,9 @@ keep builds going:
 - `pom.xml` lists Maven Central before the Minecraft plugin repositories, so most files are found on the first try.
   This halves a build without a cache.
 - `.mvn/maven.config` makes Maven retry a failed download up to 6 times, waiting 10 seconds and more between tries
-  (or as long as the server asks). It applies to every build, local or in CI.
+  (or as long as the server asks), on `429` and `503` answers. It applies to every build, local or in CI.
+- CI runs the formatter check by its full plugin name (`com.diffplug.spotless:spotless-maven-plugin:check`), which
+  skips Maven's daily plugin-list lookups on Maven Central. `spotless:check` runs the same check locally.
 
 If a CI job still fails with `Could not transfer artifact ... 429` or `Could not resolve` for a Maven plugin, nothing
 is wrong with the change: re-run the failed job. The same applies to a local build on a slow connection.
