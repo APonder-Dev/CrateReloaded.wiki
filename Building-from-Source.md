@@ -53,7 +53,7 @@ test suites.
 ## Formatting
 
 ```bash
-mvn -pl bukkit,common,nms spotless:check   # what CI runs
+mvn -pl bukkit,common,nms spotless:check   # the same check CI runs
 mvn -pl bukkit,common,nms spotless:apply   # fix
 ```
 
