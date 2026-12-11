@@ -39,6 +39,9 @@ Comma-separated lists set or remove every crate on every NPC listed.
 | `/cnpc remove <id>[,<id>...] <crate>[,<crate>...]` | `cr.npc.remove` | Remove crates from NPCs |
 | `/cnpc list [<id>[,<id>...]]` | `cr.npc.list` | List the NPCs that have crates, and their crates |
 
+`cr.update` (op only, from the next release) tells a player, when they join, that a newer CrateReloaded release is
+out; clicking the message opens the release page. See `update-check` in [[Configuration]].
+
 ## Defaults
 
 Every permission above is **op only** until you grant it with a permissions plugin (for example LuckPerms),

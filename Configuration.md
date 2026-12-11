@@ -19,6 +19,7 @@ changes with `/cr reload`. A key missing from your file uses its default.
 | `custom-variables` | — | Your own placeholders, see [[Variables]] |
 | `message-cooldown` | `0` | Seconds before the same "need a key", "wrong key", "inventory full" or cooldown message is sent to a player again. `0` = every time. |
 | `give-console-output` | `all` | What `/cr give` tells the console: `all`, `failures` or `none`. Players who run it always see the result. |
+| `update-check` | `true` | From the next release: looks for a newer release on GitHub at startup and every 6 hours. A newer one is logged in the console and shown to players with `cr.update` when they join, as a chat message that opens the release page when clicked. Nothing is downloaded. `false` = never check. |
 
 ## Creative safety
 
