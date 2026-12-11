@@ -7,7 +7,8 @@ Minecraft 1.8.8 to 26.3, on whatever Java the server already uses (8 or newer). 
 `-mc26`, `-mc121` or `-mc120`, replace it with this one.
 
 Minecraft older than 1.8.8 is not supported: the plugin logs why and disables itself. Servers newer than 26.3 start
-with a warning that the version is untested.
+with a warning that the version is untested. Minecraft 26.4 already works with that warning; official support follows
+once Paper 26.4 is stable (see [[Compatibility]]).
 
 On Minecraft 1.8 there is no particle API, so particle effects are skipped (logged once at startup); crate sounds
 and the other particle-free effects still play.
