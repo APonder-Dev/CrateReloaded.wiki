@@ -63,6 +63,22 @@ Every push and pull request runs the lint, the `mc26`, `mc121` and `mc120` test 
 (build, Java 8 bytecode check, tests on the 1.21.11 and 26.3 APIs, and the API scan against Spigot and Paper from
 1.8.8 to 26.3). Releases are only made from commits where all of them pass. To send a change, see [[Contributing]].
 
+Each job keeps its own Maven cache, saved only when the job passes, so a normal run downloads almost nothing. A
+change to any `pom.xml` starts the caches over: the next run downloads everything once (a few minutes per job).
+
+### Downloads and rate limits
+
+Maven Central sometimes answers busy CI machines with **429 Too Many Requests**. Two settings in the repository
+keep builds going:
+
+- `pom.xml` lists Maven Central before the Minecraft plugin repositories, so most files are found on the first try.
+  This halves a build without a cache.
+- `.mvn/maven.config` makes Maven retry a failed download up to 6 times, waiting 10 seconds and more between tries
+  (or as long as the server asks). It applies to every build, local or in CI.
+
+If a CI job still fails with `Could not transfer artifact ... 429` or `Could not resolve` for a Maven plugin, nothing
+is wrong with the change: re-run the failed job. The same applies to a local build on a slow connection.
+
 ## Where version-specific code goes
 
 The jar is compiled against the Paper 1.20.1 API and runs on 1.8.8 - 26.x. Differences live in
