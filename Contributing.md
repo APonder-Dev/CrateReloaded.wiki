@@ -44,7 +44,9 @@ Issues marked `good first issue` or `help wanted` are open for pull requests fro
 5. Link the issue with `Refs #123`. Don't use `Fixes #123` or `Closes #123`: the issue stays open until the reporter
    confirms the fix.
 
-Pull requests are labelled automatically by the files they change, and CI must pass before one is merged.
+Pull requests are labelled automatically by the files they change, and CI must pass before one is merged. A job that
+fails while downloading (`429 Too Many Requests` or `Could not resolve`) is a network hiccup, not your change: re-run
+it. See [Building from Source](https://github.com/APonder-Dev/CrateReloaded/wiki/Building-from-Source#downloads-and-rate-limits).
 Contributions are published under the [GNU GPL v3](https://github.com/APonder-Dev/CrateReloaded/blob/main/LICENSE).
 
 ## Other ways to help
