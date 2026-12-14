@@ -13,7 +13,7 @@ CrateReloaded 2.4.3 is one jar, `CrateReloaded-2.4.3.jar`, for Paper, Spigot and
 | Paper 1.20.4, 1.21.11, 26.1.2 | Also passed in-game tests on the 2.4.0 per-version jars (list below) |
 | Other Paper and Spigot versions from 1.8.8 to 26.x | Not yet tested on a real server; API use checked in CI (below) |
 | Other Folia versions | Not yet tested; the plugin detects Folia at startup, whatever the version |
-| Paper 26.4 (alpha), Spigot 26.4 | Works, with the untested-version warning: the 2.4.2 jar starts on Paper 26.4 build 57 and Spigot 26.4, loads all crates, simulates and reloads. Official support waits for a stable Paper 26.4 (see below) |
+| Paper 26.4 (alpha), Spigot 26.4 | Works, with the untested-version warning: the 2.4.2 jar starts on Paper 26.4 build 57 and Spigot 26.4, loads all crates, simulates and reloads. The pre-release [2.4.4-alpha.1](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.1) supports 26.4 without the warning. Official support waits for a stable Paper 26.4 (see below) |
 | Newer than 26.3 | Starts with a warning that the version is untested |
 | Older than 1.8.8 | Unsupported: the plugin disables itself |
 
@@ -31,8 +31,11 @@ and 10,000 claims in SQLite, with no tick over 51 ms outside reloads. Not yet pl
 **Load test (Paper 26.3, YAML claims):** 5,000 claims written in 10 seconds with no tick over 51 ms; 20 reloads in a
 row with memory and listener counts stable (the longest reload tick was 300 ms).
 
-**Minecraft 26.4:** support is prepared but not released yet, because Paper 26.4 is still in alpha and changes
-often. Until then, released jars start on 26.4 with the untested-version warning. Tested so far (2.4.2 jar):
+**Minecraft 26.4:** the pre-release [2.4.4-alpha.1](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.1) supports 26.4: it starts without the
+untested-version warning. It is a pre-release because Paper and Spigot 26.4 are still alpha builds and change often;
+use 2.4.3 on servers that are not on 26.4. On 2026-12-14 the 2.4.4-alpha.1 jar started on Paper 26.4 build 67 and
+Spigot 26.4 build 4677, loaded all 14 test crates (one with 105 rewards), simulated openings, reloaded and stopped
+cleanly. Earlier results with the 2.4.2 jar, which shows the warning:
 
 - Paper 26.4 build 57 (alpha) and Spigot 26.4 start the plugin, load every test crate, list, simulate and reload, and
   stop cleanly. A build prepared for 26.4 also starts without the warning and loads all 13 test crates.
@@ -40,7 +43,7 @@ often. Until then, released jars start on 26.4 with the untested-version warning
 - DecentHolograms 2.10.2 refuses to start on 26.4, so crate holograms there need another hologram plugin until it
   is updated.
 
-The release that adds 26.4 will remove the warning and add 26.4 to the CI checks.
+The full 2.4.4 release follows once Paper 26.4 is stable.
 
 ## Features that need a newer server
 
