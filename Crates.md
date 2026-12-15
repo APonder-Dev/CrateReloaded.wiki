@@ -59,7 +59,7 @@ FoodKey:
 | `display-name` | Used for `{crate-name}` (see [[Variables]]) |
 | `animation` | Opening animation (below). `none` = instant |
 | `end-animation` | What happens after the animation: `BLANK` or `RANDOM` |
-| `holographic` | Hologram lines above bound blocks (needs DecentHolograms, HolographicDisplays, FancyHolograms or CMI; from the next release, built-in holograms on 1.19.4+ when none is installed). `{lore:N}` inserts lore line N of the item. |
+| `holographic` | Hologram lines above bound blocks (needs DecentHolograms, HolographicDisplays, FancyHolograms or CMI; from 2.4.4-alpha.2, built-in holograms on 1.19.4+ when none is installed). `{lore:N}` inserts lore line N of the item. |
 | `confirmation` | Optional "Are you sure?" menu with its own buttons. Defaults come from `config.yml` (`crate.buttons.accept` / `decline`). |
 | `preview` | `enabled` and `rows` of the preview menu. Pages are added automatically. Also `hide-unavailable`, `lore` and `buttons`, see [Preview](#preview). |
 | `open-permission` / `open-cost` | Who can open the crate and what an opening takes, see [Open requirements](#open-requirements) |

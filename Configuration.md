@@ -13,13 +13,13 @@ changes with `/cr reload`. A key missing from your file uses its default.
 | `decimal-format` | `'#'` | Number format for chances and money (`#.##` = two decimals) |
 | `timezone` | `'PST'` | Time zone for dates. Prefer a region ID such as `America/Los_Angeles`: Java deprecates three-letter IDs. |
 | `date-format` | `'E, dd MMM yyyy HH:mm:ss z'` | Java `SimpleDateFormat` pattern for `{date}` |
-| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms`, `HolographicDisplays` (2.x or 3.x), `FancyHolograms` (servers on Java 21+; FancyHolograms 2.12 needs Java 25), `CMI`, `BuiltIn` or `none`. If the named plugin isn't installed, the first installed one of these is used. From the next release, with none of them installed, servers on Minecraft 1.19.4 and newer use built-in holograms: text displays, no plugin needed, never saved with the world. `BuiltIn` always uses those; `none` turns holograms off. |
+| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms`, `HolographicDisplays` (2.x or 3.x), `FancyHolograms` (servers on Java 21+; FancyHolograms 2.12 needs Java 25), `CMI`, `BuiltIn` or `none`. If the named plugin isn't installed, the first installed one of these is used. From 2.4.4-alpha.2, with none of them installed, servers on Minecraft 1.19.4 and newer use built-in holograms: text displays, no plugin needed, never saved with the world. `BuiltIn` always uses those; `none` turns holograms off. |
 | `logger.enable` / `format` / `level` | `true` / `json` / `fine` | File log of crate activity |
 | `error-reporting.enable` | `true` | Report errors to the log |
 | `custom-variables` | — | Your own placeholders, see [[Variables]] |
 | `message-cooldown` | `0` | Seconds before the same "need a key", "wrong key", "inventory full" or cooldown message is sent to a player again. `0` = every time. |
 | `give-console-output` | `all` | What `/cr give` tells the console: `all`, `failures` or `none`. Players who run it always see the result. |
-| `update-check` | `true` | From the next release: looks for a newer release on GitHub at startup and every 6 hours. A newer one is logged in the console and shown to players with `cr.update` when they join, as a chat message that opens the release page when clicked. Nothing is downloaded. `false` = never check. |
+| `update-check` | `true` | From 2.4.4-alpha.1: looks for a newer release on GitHub at startup and every 6 hours. A newer one is logged in the console and shown to players with `cr.update` when they join, as a chat message that opens the release page when clicked. Nothing is downloaded. `false` = never check. |
 
 ## Creative safety
 

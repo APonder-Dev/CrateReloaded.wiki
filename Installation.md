@@ -8,7 +8,7 @@ Minecraft 1.8.8 to 26.3, on whatever Java the server already uses (8 or newer). 
 
 Minecraft older than 1.8.8 is not supported: the plugin logs why and disables itself. Servers newer than 26.3 start
 with a warning that the version is untested. Minecraft 26.4 already works with that warning, and the pre-release
-[2.4.4-alpha.1](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.1) supports it without the warning (see [[Compatibility]]).
+[2.4.4-alpha.2](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.2) supports it without the warning (see [[Compatibility]]).
 
 On Minecraft 1.8 there is no particle API, so particle effects are skipped (logged once at startup); crate sounds
 and the other particle-free effects still play.
@@ -59,7 +59,7 @@ CrateReloaded works on its own. These add features when installed:
 
 Set `hologram-plugin` in `config.yml` to the one you use ([[Configuration]]). If it names a plugin that isn't
 installed, the first installed one of DecentHolograms, HolographicDisplays, FancyHolograms and CMI is used and a
-warning is logged. From the next release, if none is installed, Minecraft 1.19.4 and newer use built-in holograms
+warning is logged. From 2.4.4-alpha.2, if none is installed, Minecraft 1.19.4 and newer use built-in holograms
 (text displays, no plugin needed); set `hologram-plugin: none` to turn holograms off.
 
 Claims are kept in YAML files by default. To keep them in SQLite (one `claims.db` file, nothing to install) or in a
