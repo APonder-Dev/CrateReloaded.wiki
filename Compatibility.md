@@ -23,6 +23,11 @@ configured plugin is missing. FancyHolograms (Java 21+ only) and CMI were not te
 how hologram lines are updated (animated lines, Folia scheduling); the hologram plugins have not been tested again
 with the 2.4.2 jar.
 
+**Built-in holograms** (from the next release, Minecraft 1.19.4+): used when no supported hologram plugin is
+installed. Tested on Paper 26.4 build 67: one text display per crate with the crate's colours, no duplicates after
+`cr reload`, gone when the chunk unloads and back when it loads, and nothing left in the world after a restart. Not
+yet tested on Folia or Spigot.
+
 **Folia:** supported from 2.4.2. Every scheduled task runs on Folia's global, region or entity
 scheduler. Crate particle effects (EffectLib) are off on Folia, with one log line; everything else works. Tested on
 Folia 26.3 and 1.21.11: starting with crates bound to blocks in different regions, commands, reloads, simulations
@@ -41,7 +46,7 @@ cleanly. Earlier results with the 2.4.2 jar, which shows the warning:
   stop cleanly. A build prepared for 26.4 also starts without the warning and loads all 13 test crates.
 - The code compiles against the 26.4 API with no new warnings, and the CI API scan passes for Paper and Spigot 26.4.
 - DecentHolograms 2.10.2 refuses to start on 26.4, so crate holograms there need another hologram plugin until it
-  is updated.
+  is updated. From the next release, built-in holograms are used there instead.
 
 The full 2.4.4 release follows once Paper 26.4 is stable.
 
@@ -54,6 +59,7 @@ The full 2.4.4 release follows once Paper 26.4 is stable.
 | In-game reward editor keeps comments when saving | 1.18.1+ | Saving works, but drops the comments in that crate file |
 | Crate particle effects (EffectLib) | Not Folia, not 1.8 | Off, with one log line on Folia; skipped on 1.8 |
 | FancyHolograms | Java 21+ | Another installed hologram plugin is used |
+| Built-in holograms (next release) | 1.19.4+ | Use a hologram plugin; without one there are no holograms |
 | Open costs in money | Vault and an economy plugin | A crate with a money cost can't be opened; key and experience costs work everywhere |
 
 **Large crates:** a crate can have any number of rewards. The preview shows 45 a page with *Next* and *Back*

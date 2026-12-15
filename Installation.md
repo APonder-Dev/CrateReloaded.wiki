@@ -59,7 +59,8 @@ CrateReloaded works on its own. These add features when installed:
 
 Set `hologram-plugin` in `config.yml` to the one you use ([[Configuration]]). If it names a plugin that isn't
 installed, the first installed one of DecentHolograms, HolographicDisplays, FancyHolograms and CMI is used and a
-warning is logged.
+warning is logged. From the next release, if none is installed, Minecraft 1.19.4 and newer use built-in holograms
+(text displays, no plugin needed); set `hologram-plugin: none` to turn holograms off.
 
 Claims are kept in YAML files by default. To keep them in SQLite (one `claims.db` file, nothing to install) or in a
 MySQL database that several servers share, set `claim.storage` ([[Claims]]).

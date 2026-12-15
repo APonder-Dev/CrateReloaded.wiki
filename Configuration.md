@@ -13,7 +13,7 @@ changes with `/cr reload`. A key missing from your file uses its default.
 | `decimal-format` | `'#'` | Number format for chances and money (`#.##` = two decimals) |
 | `timezone` | `'PST'` | Time zone for dates. Prefer a region ID such as `America/Los_Angeles`: Java deprecates three-letter IDs. |
 | `date-format` | `'E, dd MMM yyyy HH:mm:ss z'` | Java `SimpleDateFormat` pattern for `{date}` |
-| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms`, `HolographicDisplays` (2.x or 3.x), `FancyHolograms` (servers on Java 21+; FancyHolograms 2.12 needs Java 25), `CMI` or `none`. If the named plugin isn't installed, the first installed one of these is used. |
+| `hologram-plugin` | `'DecentHolograms'` | `DecentHolograms`, `HolographicDisplays` (2.x or 3.x), `FancyHolograms` (servers on Java 21+; FancyHolograms 2.12 needs Java 25), `CMI`, `BuiltIn` or `none`. If the named plugin isn't installed, the first installed one of these is used. From the next release, with none of them installed, servers on Minecraft 1.19.4 and newer use built-in holograms: text displays, no plugin needed, never saved with the world. `BuiltIn` always uses those; `none` turns holograms off. |
 | `logger.enable` / `format` / `level` | `true` / `json` / `fine` | File log of crate activity |
 | `error-reporting.enable` | `true` | Report errors to the log |
 | `custom-variables` | — | Your own placeholders, see [[Variables]] |

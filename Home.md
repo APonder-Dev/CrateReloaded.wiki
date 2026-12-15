@@ -34,7 +34,7 @@ keeps working.
 - **Claims:** rewards that can't be delivered right away are kept safely until collected with `/cr claim`, in YAML,
   SQLite or MySQL
 - **Previews and confirmation menus,** holograms (DecentHolograms, HolographicDisplays,
-  FancyHolograms or CMI), particles and sounds
+  FancyHolograms or CMI, or built-in from the next release), particles and sounds
 - **Text:** built-in variables, custom variables, PlaceholderAPI and MiniMessage (Paper 1.18.2+)
 - **Translations:** eight bundled languages, all messages editable
 - **NPC crates** with Citizens, built in
