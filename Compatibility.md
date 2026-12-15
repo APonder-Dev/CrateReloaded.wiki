@@ -24,9 +24,10 @@ how hologram lines are updated (animated lines, Folia scheduling); the hologram 
 with the 2.4.2 jar.
 
 **Built-in holograms** (from the next release, Minecraft 1.19.4+): used when no supported hologram plugin is
-installed. Tested on Paper 26.4 build 67: one text display per crate with the crate's colours, no duplicates after
-`cr reload`, gone when the chunk unloads and back when it loads, and nothing left in the world after a restart. Not
-yet tested on Folia or Spigot.
+installed. Tested on Paper 26.4 build 67, Spigot 26.4 build 4677 and Folia 26.3 build 31: one text display per
+crate with the crate's colours, moving `<rainbow>` and `<gradient>` colours (Paper and Folia), no duplicates after
+`cr reload`, gone when the chunk unloads and back when it loads, nothing left in the world after a restart, and no
+errors on Folia's region threads.
 
 **Folia:** supported from 2.4.2. Every scheduled task runs on Folia's global, region or entity
 scheduler. Crate particle effects (EffectLib) are off on Folia, with one log line; everything else works. Tested on
