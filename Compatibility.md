@@ -13,7 +13,7 @@ CrateReloaded 2.4.3 is one jar, `CrateReloaded-2.4.3.jar`, for Paper, Spigot and
 | Paper 1.20.4, 1.21.11, 26.1.2 | Also passed in-game tests on the 2.4.0 per-version jars (list below) |
 | Other Paper and Spigot versions from 1.8.8 to 26.x | Not yet tested on a real server; API use checked in CI (below) |
 | Other Folia versions | Not yet tested; the plugin detects Folia at startup, whatever the version |
-| Paper 26.4 and 26.4.1 (alpha), Spigot 26.4 and 26.4.1 | Works, with the untested-version warning: the 2.4.2 jar starts on Paper 26.4 build 57 and Spigot 26.4, loads all crates, simulates and reloads. The pre-release [2.4.4-alpha.3](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.3) supports 26.4 and 26.4.1 without the warning. Official support waits for a stable Paper 26.4 (see below) |
+| Paper 26.4 and 26.4.1 (alpha), Spigot 26.4 and 26.4.1 | Works, with the untested-version warning: the 2.4.2 jar starts on Paper 26.4 build 57 and Spigot 26.4, loads all crates, simulates and reloads. The pre-release [2.4.4-alpha.4](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.4) supports 26.4 and 26.4.1 without the warning. Official support waits for a stable Paper 26.4 (see below) |
 | Newer than 26.3 | Starts with a warning that the version is untested |
 | Older than 1.8.8 | Unsupported: the plugin disables itself |
 
@@ -27,7 +27,8 @@ with the 2.4.2 jar.
 installed. Tested on Paper 26.4 build 67 and 26.4.1 build 84, Spigot 26.4 build 4677 and 26.4.1 build 4680, and Folia 26.3 build 31: one text display per
 crate with the crate's colours, moving `<rainbow>` and `<gradient>` colours (Paper and Folia), no duplicates after
 `cr reload`, gone when the chunk unloads and back when it loads, nothing left in the world after a restart, and no
-errors on Folia's region threads.
+errors on Folia's region threads. On Folia, 2.4.4-alpha.2 and alpha.3 log an error when the server stops with these
+holograms loaded (nothing is lost); 2.4.4-alpha.4 fixes it.
 
 **Folia:** supported from 2.4.2. Every scheduled task runs on Folia's global, region or entity
 scheduler. Crate particle effects (EffectLib) are off on Folia, with one log line; everything else works. Tested on
@@ -37,9 +38,9 @@ and 10,000 claims in SQLite, with no tick over 51 ms outside reloads. Not yet pl
 **Load test (Paper 26.3, YAML claims):** 5,000 claims written in 10 seconds with no tick over 51 ms; 20 reloads in a
 row with memory and listener counts stable (the longest reload tick was 300 ms).
 
-**Minecraft 26.4:** the pre-release [2.4.4-alpha.3](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.3) supports 26.4 and 26.4.1: it starts without the
+**Minecraft 26.4:** the pre-release [2.4.4-alpha.4](https://github.com/APonder-Dev/CrateReloaded/releases/tag/v2.4.4-alpha.4) supports 26.4 and 26.4.1: it starts without the
 untested-version warning. (The earlier alphas show it on 26.4.1.) It is a pre-release because Paper and Spigot 26.4 are still alpha builds and change often;
-use 2.4.3 on servers that are not on 26.4. On 2026-12-23 the 2.4.4-alpha.3 jar started on Paper 26.4.1 build 84 and
+use 2.4.3 on servers that are not on 26.4. On 2026-12-23 the 2.4.4-alpha.4 jar started on Paper 26.4.1 build 84 and
 Spigot 26.4.1 build 4680, loaded all 12 test crates (one with 105 rewards), showed built-in holograms, simulated
 openings, reloaded, restarted and stopped cleanly. On 2026-12-14 the 2.4.4-alpha.1 jar started on Paper 26.4 build 67 and
 Spigot 26.4 build 4677, loaded all 14 test crates (one with 105 rewards), simulated openings, reloaded and stopped
